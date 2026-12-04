@@ -1,4 +1,4 @@
-# Référentiel Judo — Ceintures & Chevrons
+# Ceintures Judo Club Marly
 
 Application statique sans connexion ni étape de build pour réviser les techniques de Judo par ceinture et chevron.
 
@@ -7,7 +7,7 @@ Application statique sans connexion ni étape de build pour réviser les techniq
 - `index.html` : Interface statique (Alpine.js via CDN), filtres par ceinture, type (`Nage-waza` / `Katame-waza`), statut de révision et recherche instantanée.
 - `style.css` : Mise en page responsive mobile-first, thème clair inspiré du judogi (coton écru, tatami, encre sumi, indigo).
 - `syllabus.json` : Source de données unique (programme du dojo avec chevrons + référentiel officiel SJV / ASJ).
-- `sw.js`, `manifest.webmanifest`, `icon.svg` : Fonctionnement hors ligne et installation sur l'écran d'accueil (PWA).
+- `sw.js`, `manifest.webmanifest`, `logo.png` : Fonctionnement hors ligne et installation sur l'écran d'accueil (PWA).
 - `scripts/validate_syllabus.py` : Vérifie la cohérence de `syllabus.json` (à lancer après chaque modification).
 - `scripts/discover_videos.py` : Script optionnel (`yt-dlp`) pour récupérer des vidéos candidates à visionner et valider.
 
@@ -24,7 +24,7 @@ Application statique sans connexion ni étape de build pour réviser les techniq
 Les navigateurs bloquent `fetch('syllabus.json')` sur `file://`. Lancez un petit serveur HTTP local :
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 0.0.0.0
 ```
 
 Puis ouvrez `http://localhost:8000`.
@@ -72,6 +72,6 @@ Les résultats sont enregistrés dans `scripts/candidates.json`, les chaînes de
 
 ## Déploiement
 
-Le workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) valide `syllabus.json` et déploie uniquement les fichiers statiques (`index.html`, `style.css`, `syllabus.json`, `sw.js`, `manifest.webmanifest`, `icon.svg`) sur **GitHub Pages** à chaque push sur `main`. Pour l'activer sur GitHub : **Settings → Pages → Source : GitHub Actions** (le dépôt doit être public sur un compte GitHub Free).
+Le workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) valide `syllabus.json` et déploie uniquement les fichiers statiques (`index.html`, `style.css`, `syllabus.json`, `sw.js`, `manifest.webmanifest`, `logo.png`, `icon.svg`) sur **GitHub Pages** à chaque push sur `main`. Pour l'activer sur GitHub : **Settings → Pages → Source : GitHub Actions** (le dépôt doit être public sur un compte GitHub Free).
 
 Les modifications de `syllabus.json` sont visibles immédiatement ; celles de `index.html` / `style.css` au rechargement suivant. Si vous changez la version d'Alpine.js, mettez aussi à jour l'URL et `CACHE_VERSION` dans `sw.js`.
