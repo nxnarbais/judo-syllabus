@@ -12,7 +12,7 @@ PLIST_PATH := $(HOME)/Library/LaunchAgents/$(PLIST_LABEL).plist
 GUI_DOMAIN := gui/$(shell id -u)
 
 .DEFAULT_GOAL := help
-.PHONY: help up down restart status logs validate install-service uninstall-service
+.PHONY: help up down start stop restart status logs validate install-service uninstall-service
 
 help: ## Show available commands
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -20,6 +20,8 @@ help: ## Show available commands
 up: ## Start the server in the background (detached from terminal)
 	@if [ -f "$(PID_FILE)" ] && kill -0 $$(cat "$(PID_FILE)") 2>/dev/null; then \
 		echo "Server already running (PID $$(cat "$(PID_FILE)")) on http://localhost:$(PORT)"; \
+	elif lsof -iTCP:$(PORT) -sTCP:LISTEN -t >/dev/null 2>&1; then \
+		echo "Server already running on port $(PORT) (PID $$(lsof -iTCP:$(PORT) -sTCP:LISTEN -t | head -n1)) -> http://localhost:$(PORT)"; \
 	else \
 		nohup $(PYTHON) -m http.server $(PORT) --bind $(HOST) --directory "$(PROJECT_DIR)" > "$(LOG_FILE)" 2>&1 < /dev/null & \
 		echo $$! > "$(PID_FILE)"; \
@@ -36,15 +38,22 @@ up: ## Start the server in the background (detached from terminal)
 down: ## Stop the background server
 	@if [ -f "$(PID_FILE)" ]; then \
 		PID=$$(cat "$(PID_FILE)"); \
+		rm -f "$(PID_FILE)"; \
 		if kill -0 "$$PID" 2>/dev/null; then \
 			kill "$$PID" && echo "Stopped server (PID $$PID)"; \
-		else \
-			echo "Server was not running (stale PID file removed)"; \
+			exit 0; \
 		fi; \
-		rm -f "$(PID_FILE)"; \
+	fi; \
+	PIDS=$$(lsof -iTCP:$(PORT) -sTCP:LISTEN -t 2>/dev/null); \
+	if [ -n "$$PIDS" ]; then \
+		kill $$PIDS && echo "Stopped server listening on port $(PORT) (PID $$PIDS)"; \
 	else \
-		echo "No PID file found at $(PID_FILE)"; \
+		echo "Server is not running"; \
 	fi
+
+start: up ## Start the background server (alias for up)
+
+stop: down ## Stop the background server (alias for down)
 
 restart: down up ## Restart the background server
 
