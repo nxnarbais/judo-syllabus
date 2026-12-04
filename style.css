@@ -657,12 +657,8 @@ svg {
 }
 
 .video-trigger-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--red);
+  width: 24px;
+  height: 24px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -670,15 +666,13 @@ svg {
 }
 
 .video-trigger:hover .video-trigger-icon {
-  transform: scale(1.06);
+  transform: scale(1.08);
 }
 
 .video-trigger-icon svg {
-  width: 13px;
-  height: 13px;
-  fill: currentColor;
+  width: 22px;
+  height: 22px;
   stroke: none;
-  margin-left: 2px;
 }
 
 .video-trigger-label {
@@ -853,15 +847,27 @@ svg {
 }
 
 /* Mistakes & counters */
+.card-hints {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.hint-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.hint-toggle,
 .mistakes-toggle {
   width: 100%;
-  min-height: 42px;
+  min-height: 40px;
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 0.5rem 0.8rem;
-  font-size: 0.85rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text);
   cursor: pointer;
@@ -869,10 +875,117 @@ svg {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
+  transition: background 0.15s, border-color 0.15s;
 }
 
+.hint-toggle:hover,
 .mistakes-toggle:hover {
   background: var(--surface-muted);
+}
+
+.hint-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hint-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--tatami);
+  color: var(--text-muted);
+}
+
+.hint-toggle.is-mechanics[aria-expanded="true"] {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.hint-toggle.is-mechanics[aria-expanded="true"] .hint-count {
+  background: var(--tatami);
+  color: var(--text);
+}
+
+.hint-toggle.is-destabilize[aria-expanded="true"] {
+  background: var(--indigo-soft);
+  border-color: rgba(47, 74, 109, 0.25);
+  color: var(--indigo);
+}
+
+.hint-toggle.is-destabilize[aria-expanded="true"] .hint-count {
+  background: rgba(47, 74, 109, 0.14);
+  color: var(--indigo);
+}
+
+.hint-toggle.is-mistakes[aria-expanded="true"] {
+  background: var(--red-soft);
+  border-color: rgba(180, 52, 43, 0.25);
+  color: var(--red-text);
+}
+
+.hint-toggle.is-mistakes[aria-expanded="true"] .hint-count {
+  background: rgba(180, 52, 43, 0.14);
+  color: var(--red-text);
+}
+
+.hint-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.hint-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.hint-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.hint-body {
+  margin-top: 0.4rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.hint-body.is-mechanics {
+  background: var(--surface-muted);
+  border-left: 3px solid var(--border-strong);
+}
+
+.hint-body.is-destabilize {
+  background: var(--indigo-soft);
+  border-left: 3px solid var(--indigo);
+}
+
+.hint-body.is-mistakes {
+  background: var(--red-soft);
+  border-left: 3px solid var(--red);
+}
+
+.hint-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.hint-list li::marker {
+  color: var(--text-muted);
 }
 
 .chevron {

@@ -78,6 +78,12 @@ def validate(data: dict) -> tuple[list[str], list[str]]:
                 errors.append(f"technique '{tid}': missing '{field}'")
         if len(tech.get("mechanics") or []) != 3:
             warnings.append(f"technique '{tid}': expected 3 mechanics, found {len(tech.get('mechanics') or [])}")
+        for hint_field in ("destabilize", "common_mistakes"):
+            hints = tech.get(hint_field)
+            if not hints:
+                warnings.append(f"technique '{tid}': missing '{hint_field}'")
+            elif not isinstance(hints, list) or any(not isinstance(h, str) or not h.strip() for h in hints):
+                errors.append(f"technique '{tid}': '{hint_field}' must be a list of non-empty strings")
         videos = tech.get("videos") or {}
         if videos.get("baseline"):
             check_video(f"technique '{tid}' baseline", videos["baseline"], errors)

@@ -720,6 +720,16 @@
           "title": "Judo01NoBack",
           "credit": "Cpl. Jeff Sisto · Public domain"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers l'avant puis pousser brusquement sur son côté droit pour transférer tout son poids sur son talon arrière droit.",
+        "Feinter un pas en arrière ou un mouvement vers l'avant (ex. tai-otoshi) pour forcer uke à résister en se penchant en arrière.",
+        "Casser sa posture en ouvrant le revers vers son épaule droite tout en avançant le pied d'appui."
+      ],
+      "common_mistakes": [
+        "Poser le pied d'appui trop loin derrière ou trop à l'intérieur, ce qui empêche le contact poitrine contre poitrine.",
+        "Se pencher en arrière au lieu d'avancer les hanches : le fauchage manque de puissance et expose au contre (o-soto-gaeshi).",
+        "Laisser la jambe qui fauche pliée ou taper avec le mollet au lieu de faucher avec l'arrière de la cuisse, orteils tendus."
       ]
     },
     "hiza-guruma": {
@@ -765,6 +775,14 @@
           "title": "O-uchi-gari",
           "credit": "Michael Hultström · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke en cercle vers l'avant-droit pour l'amener sur ses orteils et charger sa jambe avant droite.",
+        "Reculer en arc de cercle pour l'obliger à faire un grand pas vers vous avant de bloquer le genou."
+      ],
+      "common_mistakes": [
+        "Frapper la rotule avec le pied au lieu de bloquer latéralement juste sous le genou avec la plante du pied.",
+        "Rester planté face à uke sans effacer les hanches ni tourner les épaules pour guider la rotation."
       ]
     },
     "uki-goshi": {
@@ -810,6 +828,14 @@
           "title": "Nage no kata - Uki goshi 4a",
           "credit": "Judcosta · CC BY-SA 4.0"
         }
+      ],
+      "destabilize": [
+        "Tirer fermement uke vers l'avant sur la pointe des pieds dès qu'il avance un appui.",
+        "Utiliser une action-réaction : pousser légèrement uke pour qu'il pousse en retour, puis accompagner son élan vers l'avant."
+      ],
+      "common_mistakes": [
+        "Entrer trop profondément avec la hanche (comme o-goshi) au lieu de placer la demi-hanche et de pivoter rapidement.",
+        "Ne pas casser le déséquilibre avant le pivot, ce qui force à soulever uke en force."
       ]
     },
     "o-uchi-gari": {
@@ -855,6 +881,15 @@
           "title": "EVD-judo-065",
           "credit": "User:Evdcoldeportes · CC BY-SA 2.5 co"
         }
+      ],
+      "destabilize": [
+        "Pousser uke vers son talon arrière droit (ou gauche) en ouvrant les bras comme pour le faire asseoir sur ce talon.",
+        "Feinter une attaque vers l'avant (seoi-nage ou tai-otoshi) pour qu'uke recule et plante ses talons."
+      ],
+      "common_mistakes": [
+        "Faucher en sautant ou en laissant les hanches loin derrière uke au lieu de garder le bassin proche.",
+        "Regarder ses pieds au lieu de pousser avec la tête/épaule et le haut du corps dans la direction du fauchage.",
+        "Laisser la jambe fauchée en l'air au lieu de dessiner un grand arc de cercle rasant le tatami."
       ]
     },
     "ko-uchi-gari": {
@@ -894,6 +929,14 @@
           "title": "O-uchi-gari",
           "credit": "Michael Hultström · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Attendre le moment où uke pose son pied avancé (ou le forcer à avancer en tirant), juste avant qu'il ne verrouille son appui.",
+        "Pousser légèrement ses épaules vers le talon visé tout en feintant une rotation vers l'avant."
+      ],
+      "common_mistakes": [
+        "Faucher un pied déjà solidement ancré au sol avec tout le poids dessus.",
+        "Tirer uke vers soi au lieu de diriger la poussée des mains vers le talon fauché."
       ]
     },
     "tai-otoshi": {
@@ -939,6 +982,15 @@
           "title": "Seattle - Budokan Dojo judo demo 02",
           "credit": "Joe Mabel · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers son coin avant-droit en montant les mains pour le mettre sur la pointe des pieds.",
+        "Faire un déplacement circulaire ou reculer d'un pas pour qu'uke avance le pied droit dans la trajectoire."
+      ],
+      "common_mistakes": [
+        "Toucher ou porter uke avec les hanches au lieu de garder de l'espace devant le barrage de jambe.",
+        "Placer le pied barrage trop près d'uke ou avec le genou tourné vers l'intérieur (risque de blessure et perte de blocage).",
+        "Tirer vers l'arrière au lieu de diriger les mains vers le bas-avant en fin de mouvement."
       ]
     },
     "ko-soto-gari": {
@@ -984,6 +1036,14 @@
           "title": "O-uchi-gari",
           "credit": "Michael Hultström · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers son côté arrière-droit (ou gauche) pour charger son talon extérieur.",
+        "Déplacer uke latéralement en chassé et faucher le talon au moment où il croise ou pose l'appui."
+      ],
+      "common_mistakes": [
+        "Faucher avec le bout des orteils au lieu de crocheter avec la plante du pied / le creux de la cheville.",
+        "Rester trop loin d'uke : sans contrôle du haut du corps, il reprend appui facilement."
       ]
     },
     "ko-soto-gake": {
@@ -1023,6 +1083,14 @@
           "title": "O-uchi-gari",
           "credit": "Michael Hultström · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tasser uke vers son talon arrière en abaissant son centre de gravité avec le revers et la manche.",
+        "Profiter d'une défense d'uke qui recule les hanches face à une attaque avant."
+      ],
+      "common_mistakes": [
+        "Accrocher la jambe sans pousser les épaules d'uke vers l'arrière, ce qui expose à un contre.",
+        "Rester sur place au lieu d'accompagner la chute en avançant le poids du corps."
       ]
     },
     "o-goshi": {
@@ -1068,6 +1136,14 @@
           "title": "EVD-judo-053",
           "credit": "User:Evdcoldeportes · CC BY-SA 2.5 co"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers l'avant sur ses orteils pour décoller ses talons avant de tourner le dos.",
+        "Pousser uke vers l'arrière pour provoquer sa réaction vers l'avant et entrer sous son centre de gravité."
+      ],
+      "common_mistakes": [
+        "Rester jambes tendues au moment du tsukuri : il faut fléchir les genoux pour passer sous le bassin d'uke.",
+        "Laisser la main dans le dos trop haute sur les omoplates au lieu de ceinturer fermement la taille."
       ]
     },
     "ippon-seoi-nage": {
@@ -1107,6 +1183,15 @@
           "title": "Vladimir Putin at G8 Summit 2000-12",
           "credit": "Presidential Press and Information Office · CC BY 4.0"
         }
+      ],
+      "destabilize": [
+        "Tirer fortement la manche d'uke vers l'avant-haut (comme pour regarder sa montre) afin de l'amener sur la pointe des pieds.",
+        "Feinter o-uchi-gari ou ko-uchi-gari pour faire réagir uke vers l'avant, puis pivoter sous lui."
+      ],
+      "common_mistakes": [
+        "Laisser un espace entre le dos et la poitrine d'uke, ce qui permet à uke de se dégager ou de contrer par l'arrière.",
+        "Tirer vers le bas trop tôt avant d'avoir chargé uke sur le dos.",
+        "Ouvrir le coude verrouillé sous l'aisselle au lieu de serrer le bras d'uke contre son épaule."
       ]
     },
     "de-ashi-barai": {
@@ -1152,6 +1237,15 @@
           "title": "Okuri-ashi-barai2",
           "credit": "Mhultstrom · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Faire avancer uke en reculant en rythme ou en tournant en cercle pour capter son pied juste avant qu'il ne touche le sol.",
+        "Utiliser une traction synchronisée : au moment du balayage, tirer la manche vers le bas comme un volant."
+      ],
+      "common_mistakes": [
+        "Balayer trop tard, une fois que le poids d'uke est déjà posé sur le pied.",
+        "Frapper le tibia avec le coup de pied au lieu de balayer la cheville avec la plante du pied.",
+        "Oublier l'action des mains : sans traction vers le bas, le pied balayé se repose simplement."
       ]
     },
     "okuri-ashi-barai": {
@@ -1197,6 +1291,14 @@
           "title": "2024 EIJC Kata - 53595689481",
           "credit": "Edmonton International Judo Championship · Public domain"
         }
+      ],
+      "destabilize": [
+        "Déplacer uke latéralement par un pas chassé rapide pour rapprocher ses deux pieds.",
+        "Soulever légèrement le buste d'uke avec les deux mains au moment où ses pieds se rejoignent."
+      ],
+      "common_mistakes": [
+        "Balayer un seul pied alors que l'autre est déjà ancré au sol.",
+        "Tirer vers le sol au lieu d'élever puis de faire tourner uke avec les mains pendant le balayage."
       ]
     },
     "tsuri-komi-goshi": {
@@ -1236,6 +1338,14 @@
           "title": "Sode-tsuri-komi-goshi2",
           "credit": "Mhultstrom · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Pêcher uke vers le haut et l'avant avec la main au revers (coude haut) pour le mettre sur les orteils.",
+        "Provoquer une poussée d'uke et utiliser son élan pour glisser les hanches très bas sous son bassin."
+      ],
+      "common_mistakes": [
+        "Laisser tomber le coude du bras au revers, ce qui empêche de soulever et de déséquilibrer uke.",
+        "Ne pas fléchir suffisamment les genoux : les hanches restent trop hautes par rapport à celles d'uke."
       ]
     },
     "harai-goshi": {
@@ -1281,6 +1391,14 @@
           "title": "Haraigoshi",
           "credit": "Gotcha2 · Public domain"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers son coin avant-droit en dégageant l'épaule du revers vers le haut pour le charger sur sa jambe avant.",
+        "Enchaîner après une menace de o-uchi-gari qui oblige uke à avancer la hanche."
+      ],
+      "common_mistakes": [
+        "Faucher trop tôt avant d'avoir collé uke contre sa hanche et son flanc.",
+        "Plier la jambe qui fauche ou se pencher vers l'arrière : la jambe doit rester tendue et balayer vers l'arrière-haut."
       ]
     },
     "sasae-tsuri-komi-ashi": {
@@ -1320,6 +1438,14 @@
           "title": "Sasae-Tsuri-Komi-Ashi",
           "credit": "Showman · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke en avant-droit en levant le revers pour l'obliger à avancer le pied sur la pointe.",
+        "Tourner les épaules comme un volant tout en bloquant la cheville avant qu'il ne stabilise son pas."
+      ],
+      "common_mistakes": [
+        "Bloquer trop haut sur le tibia ou trop bas sans tension dans la cheville.",
+        "Rester en face d'uke au lieu de pivoter latéralement pour lui laisser la place de chuter."
       ]
     },
     "morote-seoi-nage": {
@@ -1359,6 +1485,14 @@
           "title": "Eri-seoi-nage",
           "credit": "Mhultstrom · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers l'avant sur ses orteils avec les deux mains avant de plier le bras du revers.",
+        "Utiliser un déplacement en reculant ou une feinte de balayage pour faire avancer ses appuis."
+      ],
+      "common_mistakes": [
+        "Garder les pieds trop écartés ou les jambes droites, ce qui bloque le passage sous le centre de gravité.",
+        "Laisser le coude sous l'aisselle d'uke trop lâche : le poignet du revers doit rester tonique et proche de l'épaule."
       ]
     },
     "uchi-mata": {
@@ -1404,6 +1538,14 @@
           "title": "Judo (21778664590)",
           "credit": "Johnson Barros · CC BY 2.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers l'avant en cercle pour ouvrir son appui et charger son poids sur la jambe d'attaque ou le mettre en suspension sur les orteils.",
+        "Combiner avec ko-uchi-gari ou o-uchi-gari pour écarter ses jambes avant d'entrer."
+      ],
+      "common_mistakes": [
+        "Entrer avec les hanches trop loin d'uke et la tête relevée : il faut engager la tête vers le tapis pour faire basculer uke.",
+        "Faucher uniquement avec la jambe sans traction continue des mains vers l'avant-bas."
       ]
     },
     "ko-uchi-makikomi": {
@@ -1424,7 +1566,15 @@
         },
         "mistakes_and_counters": []
       },
-      "images": []
+      "images": [],
+      "destabilize": [
+        "Tirer uke vers l'avant pour qu'il plante son pied avancé, puis enrouler le bras sous son aisselle ou autour de son bras.",
+        "Profiter d'une posture défensive très basse d'uke qui résiste à une attaque vers l'avant."
+      ],
+      "common_mistakes": [
+        "Se jeter au sol sans avoir bloqué la jambe intérieure d'uke ni contrôlé son bras.",
+        "Laisser un espace entre son propre corps et celui d'uke pendant l'enroulement."
+      ]
     },
     "tomoe-nage": {
       "name": "Tomoe-nage",
@@ -1469,6 +1619,14 @@
           "title": "EVD-judo-073",
           "credit": "User:Evdcoldeportes · CC BY-SA 2.5 co"
         }
+      ],
+      "destabilize": [
+        "Tirer uke franchement vers l'avant pour qu'il avance un pied et casse sa posture vers vous.",
+        "Pousser uke vers l'arrière : dès qu'il pousse vers l'avant pour résister, déclencher la chute sous lui."
+      ],
+      "common_mistakes": [
+        "S'asseoir trop loin des pieds d'uke : les fesses doivent toucher presque ses talons.",
+        "Tendre la jambe trop tôt avant d'avoir tiré uke au-dessus de sa tête."
       ]
     },
     "yoko-otoshi": {
@@ -1508,6 +1666,14 @@
           "title": "O-uchi-gari",
           "credit": "Michael Hultström · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers son côté droit (ou gauche) pour concentrer tout son poids sur le bord extérieur d'un pied.",
+        "Déplacer uke en cercle et couper sa trajectoire en se laissant glisser latéralement."
+      ],
+      "common_mistakes": [
+        "Tomber directement sur le dos au lieu de se coucher sur le côté perpendiculairement à uke.",
+        "Relâcher la traction de la manche pendant la chute."
       ]
     },
     "tani-otoshi": {
@@ -1553,6 +1719,14 @@
           "title": "2023 African Games Judo 85",
           "credit": "Amuzujoe · CC BY-SA 4.0"
         }
+      ],
+      "destabilize": [
+        "Déplacer uke vers l'arrière-côté en profitant d'une attaque d'uke (ex. hanche ou épaule) qu'on esquive latéralement.",
+        "Tasser ses épaules vers son talon arrière tout en plaçant sa jambe derrière ses deux chevilles."
+      ],
+      "common_mistakes": [
+        "Frapper l'arrière des genoux d'uke (dangereux) au lieu de glisser la jambe au ras du sol derrière les talons.",
+        "Laisser de l'espace entre son bassin et les talons d'uke."
       ]
     },
     "seoi-otoshi": {
@@ -1598,6 +1772,14 @@
           "title": "Nomura-Dojo-10th--Judo--2024-09-07 328",
           "credit": "RuinDig/Yuki Uchida · CC BY 4.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers l'avant-bas sur ses orteils avec la même ouverture que pour seoi-nage.",
+        "Feinter vers l'arrière pour qu'uke avance et vienne s'écraser sur l'épaule."
+      ],
+      "common_mistakes": [
+        "Poser les deux genoux au sol sans contrôle des mains, ce qui laisse uke contourner.",
+        "Ne pas orienter les mains vers le bas-avant au moment de la traction finale."
       ]
     },
     "hane-goshi": {
@@ -1637,6 +1819,14 @@
           "title": "Tournoi judo École polytechnique",
           "credit": "Jérémy Barande · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers son côté avant-droit en montant le revers pour le charger sur sa jambe droite.",
+        "Utiliser une réaction vers l'avant après une menace de balayage arrière."
+      ],
+      "common_mistakes": [
+        "Confondre avec harai-goshi : ici, la jambe est pliée et vient percuter en ressort l'intérieur/avant de la cuisse.",
+        "Rester sur les talons sur la jambe d'appui au lieu de se hisser sur la plante du pied."
       ]
     },
     "ashi-guruma": {
@@ -1682,6 +1872,14 @@
           "title": "Ashi-guruma (crop)",
           "credit": "Mhultstrom · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke en grand cercle vers l'avant-droit pour décoller ses talons.",
+        "Amener uke à avancer en reculant en arc de cercle avant de tendre la jambe barrage."
+      ],
+      "common_mistakes": [
+        "Chercher le contact de hanche comme dans harai-goshi au lieu de laisser l'espace pour faire pivoter uke autour de la jambe.",
+        "Tendre la jambe trop bas sur la cheville : elle doit barrer au niveau du genou."
       ]
     },
     "sukui-nage": {
@@ -1727,6 +1925,14 @@
           "title": "Morote-gari",
           "credit": "Jdcollins13 · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Esquiver une attaque avant d'uke (hanche ou épaule) en passant sur le côté et en abaissant les hanches.",
+        "Pousser le buste d'uke vers l'arrière pour qu'il prenne appui sur ses talons pendant qu'on saisit ses jambes."
+      ],
+      "common_mistakes": [
+        "Soulever uniquement avec le dos au lieu de pousser avec les jambes et les hanches.",
+        "Oublier de contrôler le haut du corps avant de basculer uke en arrière."
       ]
     },
     "ushiro-goshi": {
@@ -1772,6 +1978,14 @@
           "title": "Ushirogoshi",
           "credit": "有馬純臣 · Public domain"
         }
+      ],
+      "destabilize": [
+        "Profiter d'une attaque de hanche d'uke trop haute ou mal déséquilibrée pour bloquer son bassin par derrière.",
+        "Abaisser ses propres hanches sous les siennes en enserrant fermement sa taille."
+      ],
+      "common_mistakes": [
+        "Tirer uke uniquement avec les bras au lieu d'engager le ventre et les jambes pour le décoller.",
+        "Rester debout droit sans fléchir les genoux au moment de la réception."
       ]
     },
     "morote-gari": {
@@ -1799,6 +2013,14 @@
           "title": "Morote-gari",
           "credit": "Jdcollins13 · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Attaquer d'abord le haut du corps (feinte d'épaule ou poussée au col) pour faire reculer les hanches d'uke ou relever sa garde.",
+        "Changer de niveau brusquement pour entrer sous ses bras."
+      ],
+      "common_mistakes": [
+        "Plonger tête la première vers le sol sans garder le dos droit et la tête collée au flanc d'uke.",
+        "Tirer seulement les jambes vers soi sans pousser avec l'épaule vers l'arrière."
       ]
     },
     "o-guruma": {
@@ -1844,6 +2066,14 @@
           "title": "神道六合流の内股掃、股掃",
           "credit": "野口清（天津武術会柔術部） · Public domain"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers l'avant-droit sur la pointe des pieds afin d'aligner son axe de chute.",
+        "Reculer en cercle pour qu'uke suive et offre son côté."
+      ],
+      "common_mistakes": [
+        "Barrer trop bas sur le tibia au lieu de monter la jambe au niveau du haut de la cuisse / hanche.",
+        "Laisser le buste droit au lieu de tourner vivement les épaules pour enrouler uke par-dessus la jambe."
       ]
     },
     "te-guruma": {
@@ -1871,6 +2101,14 @@
           "title": "Sukui-nage",
           "credit": "Jdcollins13 · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Esquiver latéralement une attaque de hanche ou d'épaule d'uke en baissant son centre de gravité.",
+        "Fixer le haut du corps d'uke avec la main au revers tout en passant l'autre bras entre ses jambes."
+      ],
+      "common_mistakes": [
+        "Rester devant uke au lieu de se placer de profil pour soulever facilement.",
+        "Soulever avec le dos rond au lieu de pousser avec les cuisses."
       ]
     },
     "utsuri-goshi": {
@@ -1898,6 +2136,14 @@
           "title": "Utsuri-goshi",
           "credit": "Mhultstrom · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Laisser uke entrer en attaque de hanche, absorber en bloquant ses hanches et en le soulevant légèrement.",
+        "Dès qu'uke est décollé du sol, passer sa propre hanche devant lui en tournant."
+      ],
+      "common_mistakes": [
+        "Essayer de passer la hanche devant avant d'avoir décollé uke et cassé son équilibre.",
+        "Lâcher le contrôle du haut du corps pendant la transition."
       ]
     },
     "kuchiki-daoshi": {
@@ -1918,7 +2164,15 @@
         },
         "mistakes_and_counters": []
       },
-      "images": []
+      "images": [],
+      "destabilize": [
+        "Feinter une attaque haute ou déplacer uke pour l'amener à avancer une jambe tendue.",
+        "Pousser le buste d'uke vers son talon arrière au moment où l'on saisit l'arrière de son genou."
+      ],
+      "common_mistakes": [
+        "Se baisser sans pousser le haut du corps d'uke vers l'arrière.",
+        "Tirer la jambe vers le haut sans accompagner la chute avec la main au revers."
+      ]
     },
     "soto-makikomi": {
       "name": "Soto-makikomi",
@@ -1957,6 +2211,14 @@
           "title": "Aussendrehwurf",
           "credit": "H. Zuehl · CC BY 2.5"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers l'avant-droit pour le faire avancer tout en ouvrant l'espace sous son bras.",
+        "Profiter d'une posture raide d'uke qui résiste avec le bras tendu."
+      ],
+      "common_mistakes": [
+        "Tomber sur le côté avant d'avoir collé le dos contre le flanc d'uke.",
+        "Relâcher le bras d'uke que l'on enroule, ce qui lui permet de s'échapper par-dessus."
       ]
     },
     "hane-makikomi": {
@@ -1984,6 +2246,14 @@
           "title": "Hane-makikomi",
           "credit": "Mhultstrom · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke en avant-droit sur ses orteils comme pour hane-goshi.",
+        "Utiliser l'enroulement du bras pour amplifier le déséquilibre quand uke bloque la rotation de hanche."
+      ],
+      "common_mistakes": [
+        "Sauter directement au sol sans avoir d'abord chargé uke sur la hanche et la cuisse.",
+        "Mal contrôler le bras extérieur, laissant uke prendre le dessus au sol."
       ]
     },
     "uki-waza": {
@@ -2029,6 +2299,14 @@
           "title": "Nage no kata - Uki goshi 1a",
           "credit": "Judcosta · CC BY-SA 4.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke franchement vers son coin avant-droit en reculant en diagonale pour étirer son appui.",
+        "Profiter du moment où uke avance un pied avec trop de poids vers l'avant."
+      ],
+      "common_mistakes": [
+        "Se laisser tomber vers l'arrière au lieu de glisser sur le côté perpendiculairement à la direction de traction.",
+        "Cesser de tirer avec les mains dès que le dos touche le tatami."
       ]
     },
     "sumi-gaeshi": {
@@ -2074,6 +2352,14 @@
           "title": "EVD-judo-048",
           "credit": "User:Evdcoldeportes · CC BY-SA 2.5 co"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers son coin avant (droit ou gauche) pour le casser en avant dans une posture penchée (jigotai).",
+        "Engager un fort contrôle du revers ou de la ceinture par-dessus le dos pour fixer sa tête vers le bas."
+      ],
+      "common_mistakes": [
+        "S'asseoir trop loin des appuis d'uke au lieu de glisser le bassin sous son centre de gravité.",
+        "Pousser avec le pied trop tôt avant d'avoir amené le poids d'uke au-dessus de soi."
       ]
     },
     "hikkomi-gaeshi": {
@@ -2094,7 +2380,15 @@
         },
         "mistakes_and_counters": []
       },
-      "images": []
+      "images": [],
+      "destabilize": [
+        "Saisir par-dessus l'épaule ou le dos (ceinture/dorsale) pour casser la posture d'uke vers l'avant-bas.",
+        "Forcer uke à résister en se penchant vers l'avant avant de glisser sous lui."
+      ],
+      "common_mistakes": [
+        "Laisser uke se redresser pendant l'entrée au sol.",
+        "Manquer de continuité dans la traction du bras qui tient la manche/ceinture pendant le basculement."
+      ]
     },
     "kata-guruma": {
       "name": "Kata-guruma",
@@ -2139,6 +2433,14 @@
           "title": "Nage no kata - Kata guruma 1a",
           "credit": "Judcosta · CC BY-SA 4.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers l'avant-droit sur ses orteils pour ouvrir l'aisselle et baisser sous son centre de gravité.",
+        "Feinter une attaque arrière pour qu'uke se penche en avant."
+      ],
+      "common_mistakes": [
+        "Essayer de soulever uke uniquement avec les bras et le dos au lieu de pousser avec les jambes.",
+        "Ne pas coller la tête et la nuque contre le flanc d'uke pour sécuriser la charge."
       ]
     },
     "ura-nage": {
@@ -2184,6 +2486,14 @@
           "title": "Ura-Nage 2",
           "credit": "Showman · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Esquiver latéralement une attaque d'uke (hanche/épaule) en enserrant son buste par le flanc ou l'arrière.",
+        "Pousser les hanches vers l'avant sous le centre de gravité d'uke pour le décoller."
+      ],
+      "common_mistakes": [
+        "Se jeter en arrière en arc de cercle sans avoir d'abord collé la poitrine contre uke et engagé les hanches.",
+        "Laisser la tête d'uke libre : elle doit être contrôlée contre le buste pour éviter qu'il ne pivote."
       ]
     },
     "yoko-guruma": {
@@ -2229,6 +2539,14 @@
           "title": "O-uchi-gari",
           "credit": "Michael Hultström · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Profiter d'une attaque d'uke (ou d'une défense penchée) pour glisser en travers entre ses jambes.",
+        "Tirer son bras/revers par-dessus soi pendant qu'on se couche sur le côté."
+      ],
+      "common_mistakes": [
+        "Tomber à plat sur le dos au lieu de rouler sur le côté.",
+        "Ne pas enrouler suffisamment le buste d'uke, ce qui le laisse atterrir en contrôle sur vous."
       ]
     },
     "koshi-guruma": {
@@ -2274,6 +2592,14 @@
           "title": "USMC-090805-M-5021B-058",
           "credit": "Public domain"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers l'avant sur la pointe des pieds tout en passant le bras autour de sa nuque.",
+        "Pousser uke pour déclencher sa réaction avant et l'enrouler autour de la hanche."
+      ],
+      "common_mistakes": [
+        "Tirer uniquement sur la nuque sans engager la hanche complètement devant les deux hanches d'uke.",
+        "Rester jambes raides au moment de pivoter."
       ]
     },
     "tsuri-goshi": {
@@ -2319,6 +2645,14 @@
           "title": "EVD-judo-057",
           "credit": "User:Evdcoldeportes · CC BY-SA 2.5 co"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers l'avant-haut sur ses orteils tout en allant chercher la ceinture par-dessus ou sous le bras.",
+        "Maintenir une forte traction verticale de la main à la ceinture pendant le pivot."
+      ],
+      "common_mistakes": [
+        "Relâcher la traction de la ceinture au moment du tsukuri, laissant uke reculer les hanches.",
+        "Ne pas fléchir assez les genoux pour passer sous le bassin d'uke."
       ]
     },
     "harai-tsuri-komi-ashi": {
@@ -2346,6 +2680,14 @@
           "title": "Harai-tsurikomi-ashi",
           "credit": "Mhultstrom · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers l'avant-haut (pêche avec le revers) pour décharger son pied avancé juste avant qu'il ne le pose.",
+        "Combiner un recul rythmé avec une traction vers le haut puis en cercle."
+      ],
+      "common_mistakes": [
+        "Balayer un pied qui porte déjà tout le poids du corps.",
+        "Oublier l'élévation des bras (tsuri-komi) et ne compter que sur le balayage."
       ]
     },
     "uki-otoshi": {
@@ -2391,6 +2733,14 @@
           "title": "Nage no kata - Uki otoshi 2a",
           "credit": "Judcosta · CC BY-SA 4.0"
         }
+      ],
+      "destabilize": [
+        "Reculer au rythme exact de l'avancée d'uke pour étirer son équilibre vers son coin avant.",
+        "Profiter d'une poussée franche d'uke vers vous en absorbant et en tirant vers le bas-avant."
+      ],
+      "common_mistakes": [
+        "Poser le genou au sol sans avoir d'abord amené uke en déséquilibre complet sur l'avant.",
+        "Tirer vers soi au lieu de diriger les mains vers l'angle avant d'uke."
       ]
     },
     "o-soto-guruma": {
@@ -2430,6 +2780,14 @@
           "title": "O-uchi-gari",
           "credit": "Michael Hultström · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers son talon arrière puis basculer son buste vers l'arrière pour exposer ses deux jambes.",
+        "Engager la jambe loin derrière les deux cuisses d'uke comme une barre fixe."
+      ],
+      "common_mistakes": [
+        "S'arrêter à mi-chemin comme un o-soto-gari mal placé au lieu de traverser derrière les deux jambes.",
+        "Manquer de pression poitrine contre poitrine pour faire pivoter uke par-dessus la jambe."
       ]
     },
     "yoko-wakare": {
@@ -2457,6 +2815,14 @@
           "title": "Yoko-wakare",
           "credit": "Mhultstrom · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke vers l'avant pour l'amener sur ses orteils, puis glisser devant ses pieds en diagonale.",
+        "Réagir à une forte poussée d'uke en s'effaçant sous son axe."
+      ],
+      "common_mistakes": [
+        "Se coucher trop loin d'uke, lui laissant la place d'enjamber.",
+        "Relâcher la traction des mains pendant l'extension des jambes."
       ]
     },
     "sumi-otoshi": {
@@ -2502,6 +2868,14 @@
           "title": "Judoserie met Tweede Kamer lid Mevrouw van Someren, Bestanddeelnr 912-1435",
           "credit": "Jack de Nijs for Anefo · CC0"
         }
+      ],
+      "destabilize": [
+        "Reculer en diagonale pour forcer uke à faire un grand pas sur son coin avant-droit (ou gauche) et bloquer ses talons.",
+        "Diriger les deux mains vers son coin arrière-latéral au moment précis où son talon se fixe."
+      ],
+      "common_mistakes": [
+        "Essayer de projeter en force des bras sans avoir créé le vide sous le pied d'uke.",
+        "Tirer vers l'arrière droit au lieu du coin diagonal."
       ]
     },
     "yoko-gake": {
@@ -2547,6 +2921,14 @@
           "title": "Yokogake",
           "credit": "Gotcha2 · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Tirer uke latéralement vers son talon pour concentrer tout son poids sur une seule jambe.",
+        "Faucher/accrocher le talon au moment où il résiste et bloque son appui au sol."
+      ],
+      "common_mistakes": [
+        "Tomber sans maintenir la traction vers le bas de la manche et du revers.",
+        "Placer le pied trop haut sur le mollet au lieu de balayer/accrocher la cheville."
       ]
     },
     "hon-gesa-gatame": {
@@ -2574,6 +2956,14 @@
           "title": "Hon-kesa-gatame",
           "credit": "Michael Hultström · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "En transition debout-sol, fixer immédiatement le bras et la tête d'uke avant qu'il ne puisse tourner sur le ventre ou reprendre sa garde.",
+        "Utiliser la pression de l'épaule sur le sternum pour aplatir son dos au tatami."
+      ],
+      "common_mistakes": [
+        "Laisser la tête trop haute, permettant à uke de pousser le visage ou de ponter.",
+        "Coller les hanches trop loin d'uke ou croiser les pieds : les jambes doivent rester écartées en ciseaux, hanches basses."
       ]
     },
     "kuzure-gesa-gatame": {
@@ -2601,6 +2991,14 @@
           "title": "Kuzure-kesa-gatame",
           "credit": "Michael Hultström · CC BY-SA 2.0"
         }
+      ],
+      "destabilize": [
+        "Passer le bras sous l'aisselle opposée d'uke pour ouvrir son épaule et l'empêcher de rouler vers vous.",
+        "Maintenir le contrôle serré de son autre bras sous votre aisselle."
+      ],
+      "common_mistakes": [
+        "Laisser de l'espace sous l'épaule contrôlée, ce qui permet à uke de rentrer le coude et de sortir.",
+        "Lever les fesses du tatami au lieu de rester lourd sur les hanches."
       ]
     },
     "kata-gatame": {
@@ -2646,6 +3044,14 @@
           "title": "Kata juji gatame",
           "credit": "Judcosta · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Forcer le bras d'uke en travers de son propre cou/visage en poussant avec la tête contre son épaule.",
+        "Applatir uke sur le dos en avançant la poitrine sur son épaule piégée."
+      ],
+      "common_mistakes": [
+        "Laisser uke tourner sur le côté vers vous pour soulager la pression.",
+        "Serrer uniquement avec les bras sans coller la tête et avancer le buste."
       ]
     },
     "kami-shiho-gatame": {
@@ -2691,6 +3097,14 @@
           "title": "Fig4-1-north-south position",
           "credit": "Public domain"
         }
+      ],
+      "destabilize": [
+        "Contrôler la ceinture ou les hanches d'uke par le haut pour l'empêcher de glisser ses jambes et de reprendre la garde.",
+        "Écarter ses coudes avec ses propres flancs/bras pour aplatir ses épaules."
+      ],
+      "common_mistakes": [
+        "Rester trop haut sur le visage d'uke (il peut ponter facilement) au lieu de descendre la poitrine sur son sternum.",
+        "Croiser les chevilles derrière ou monter sur les genoux trop haut sans ancrer le poids."
       ]
     },
     "kuzure-kami-shiho-gatame": {
@@ -2718,6 +3132,14 @@
           "title": "Kuzure kami shiho gatame",
           "credit": "Judcosta · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Bloquer un bras d'uke sous l'aisselle et saisir la ceinture de l'autre côté pour casser sa ligne d'épaules.",
+        "Déplacer légèrement l'angle du buste si uke pousse d'un côté pour absorber son pont."
+      ],
+      "common_mistakes": [
+        "Laisser le bras libre d'uke rentrer entre votre buste et le sien.",
+        "Relâcher la pression des hanches vers le tatami."
       ]
     },
     "yoko-shiho-gatame": {
@@ -2763,6 +3185,14 @@
           "title": "Judocas practicando técnica de control Yoko Shiho Gatame ,La Paz -Bolivia",
           "credit": "Norkiña · CC BY-SA 4.0"
         }
+      ],
+      "destabilize": [
+        "Passer la garde en fixant d'abord les hanches ou les genoux d'uke, puis venir bloquer sa tête et sa hanche opposée.",
+        "Coller la poitrine sur le thorax d'uke pour couper sa respiration et limiter son pont."
+      ],
+      "common_mistakes": [
+        "Laisser un espace entre vos genoux et le flanc d'uke : il y glissera son genou pour reprendre la garde.",
+        "Oublier de contrôler la tête ou le bras éloigné."
       ]
     },
     "tate-shiho-gatame": {
@@ -2808,6 +3238,14 @@
           "title": "Dan Hadani collection (990044370210205171)",
           "credit": "Israel Press and Photo Agency (I.P.P.A.) photographer · CC BY 4.0"
         }
+      ],
+      "destabilize": [
+        "Prendre la position montée en gardant les hanches basses et en isolant un bras (ou la tête) pour empêcher le retournement.",
+        "Enrouler les pieds sous les cuisses d'uke (crochets) s'il tente de ponter."
+      ],
+      "common_mistakes": [
+        "S'asseoir trop haut sur le ventre sans appui des genoux ou des mains, facilitant le pont latéral.",
+        "Laisser ses bras écartés ou pris par uke."
       ]
     },
     "ude-garami": {
@@ -2853,6 +3291,14 @@
           "title": "2025 EIJC Newaza - 54382833689",
           "credit": "Edmonton International Judo Championship · Public domain"
         }
+      ],
+      "destabilize": [
+        "Isoler le bras d'uke au sol en fixant son poignet au tapis avec vos deux mains en prise sans pouce.",
+        "Si uke tend le bras pour résister, basculer vers ude-hishigi-juji-gatame."
+      ],
+      "common_mistakes": [
+        "Utiliser les pouces dans la saisie au lieu de la prise en crochet (monkey grip), ce qui affaiblit le verrou.",
+        "Laisser le coude d'uke s'éloigner de son flanc ou ne pas garder son poignet collé au tapis."
       ]
     },
     "ude-hishigi-juji-gatame": {
@@ -2898,6 +3344,15 @@
           "title": "Nomura-Dojo-10th--Judo--2024-09-07 295",
           "credit": "RuinDig/Yuki Uchida · CC BY 4.0"
         }
+      ],
+      "destabilize": [
+        "Tirer le bras d'uke vers vous en créant un angle perpendiculaire à sa colonne vertébrale (ex. depuis la garde ou après un contrôle latéral).",
+        "Si uke croise les mains pour défendre, briser la prise en tirant vers sa tête puis en revenant vers ses pieds."
+      ],
+      "common_mistakes": [
+        "Ne pas serrer les genoux : s'il y a du vide, uke retire son coude.",
+        "Laisser les fesses loin de l'épaule d'uke au lieu de coller le bassin contre son aisselle.",
+        "Orienter le pouce d'uke vers le bas au lieu du haut (le coude doit pointer vers votre ventre)."
       ]
     },
     "ude-hishigi-waki-gatame": {
@@ -2937,6 +3392,14 @@
           "title": "Ciampa armbar",
           "credit": "shstrng · CC BY 2.0"
         }
+      ],
+      "destabilize": [
+        "Capter le bras tendu d'uke lorsqu'il pousse votre buste ou votre revers, et verrouiller son coude sous votre aisselle.",
+        "Pivoter brusquement le buste pour forcer uke à suivre la torsion vers le sol."
+      ],
+      "common_mistakes": [
+        "Appliquer la clé en chute libre (interdit et dangereux en compétition) au lieu de contrôler la descente.",
+        "Laisser l'épaule d'uke pivoter pour soulager la pression sur le coude."
       ]
     },
     "ude-hishigi-ude-gatame": {
@@ -2982,6 +3445,14 @@
           "title": "Nomura-Dojo-10th--Judo--2024-09-07 297",
           "credit": "RuinDig/Yuki Uchida · CC BY 4.0"
         }
+      ],
+      "destabilize": [
+        "Attendre qu'uke tende le bras pour repousser votre buste en osaekomi ou depuis la garde.",
+        "Bloquer son épaule avec votre poitrine ou votre tête pour qu'il ne puisse pas reculer."
+      ],
+      "common_mistakes": [
+        "Placer les mains sur l'avant-bras au lieu d'appuyer juste au-dessus du coude.",
+        "Laisser uke plier le bras avant de verrouiller."
       ]
     },
     "ude-hishigi-hiza-gatame": {
@@ -3009,6 +3480,14 @@
           "title": "Kazik1",
           "credit": "Stepan Benca · CC0"
         }
+      ],
+      "destabilize": [
+        "Fixer le bras d'uke contre votre buste et placer votre genou juste derrière son coude pour bloquer la flexion.",
+        "Utiliser votre poids pour écraser son épaule au sol et ouvrir l'angle."
+      ],
+      "common_mistakes": [
+        "Placer le genou trop bas sur l'avant-bras, laissant le coude libre de plier.",
+        "Ne pas contrôler le poignet d'uke dans le bon axe."
       ]
     },
     "ude-hishigi-ashi-gatame": {
@@ -3029,7 +3508,15 @@
         },
         "mistakes_and_counters": []
       },
-      "images": []
+      "images": [],
+      "destabilize": [
+        "Piéger le bras d'uke entre vos jambes (ex. depuis la garde ou la tortue) et contrôler son épaule.",
+        "Ajuster l'angle des hanches pour aligner le coude sur votre cuisse ou votre mollet."
+      ],
+      "common_mistakes": [
+        "Laisser les jambes trop lâches autour de l'épaule d'uke.",
+        "Tirer le poignet dans la mauvaise direction par rapport à l'axe du coude."
+      ]
     },
     "ude-hishigi-hara-gatame": {
       "name": "Ude-hishigi-hara-gatame",
@@ -3049,7 +3536,15 @@
         },
         "mistakes_and_counters": []
       },
-      "images": []
+      "images": [],
+      "destabilize": [
+        "Profiter d'une poussée d'uke sur votre flanc pour enserrer son bras tendu contre votre ventre.",
+        "Pousser les hanches vers le haut tout en maintenant sa tête et son épaule basses."
+      ],
+      "common_mistakes": [
+        "Laisser uke tourner son pouce et fléchir le coude.",
+        "Ne pas bloquer suffisamment l'épaule d'uke au tapis."
+      ]
     },
     "ude-hishigi-sankaku-gatame": {
       "name": "Ude-hishigi-sankaku-gatame",
@@ -3076,6 +3571,14 @@
           "title": "Carnage at the Creek 6 - triangle armbar",
           "credit": "Kelly Bailey · CC BY 2.0"
         }
+      ],
+      "destabilize": [
+        "Enfermer la tête et un bras d'uke en triangle avec les jambes pour fixer complètement son épaule.",
+        "Si uke défend l'étranglement en redressant la posture, basculer sur la clé de bras sur le bras piégé."
+      ],
+      "common_mistakes": [
+        "Ne pas serrer les cuisses et les hanches avant de tirer le bras.",
+        "Laisser le coude d'uke glisser hors de l'axe des hanches."
       ]
     },
     "ude-hishigi-te-gatame": {
@@ -3103,6 +3606,14 @@
           "title": "Defense.gov News Photo 110510-N-RC734-189 - Petty Officer 2nd Class Jaqueline Rodriguez subdues a simulated suspect after being sprayed with oleoresin capsicum spray also known as pepper",
           "credit": "Petty Officer 2nd Class Joseph M. Buliavac, U.S. Navy · Public domain"
         }
+      ],
+      "destabilize": [
+        "Isoler le bras d'uke en passant votre main libre sous son coude et en bloquant son poignet contre votre épaule.",
+        "Fixer son buste au sol avec vos genoux ou votre poids."
+      ],
+      "common_mistakes": [
+        "Laisser uke tourner le poignet ou rentrer le coude près de son corps.",
+        "Manquer d'appui de la main libre derrière le coude."
       ]
     },
     "juji-jime": {
@@ -3148,6 +3659,14 @@
           "title": "Kata juji gatame",
           "credit": "Judcosta · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Ouvrir le revers d'uke d'une main pour glisser l'autre main profondément derrière sa nuque (pouce à l'intérieur ou à l'extérieur).",
+        "Utiliser votre poids ou la garde fermée pour casser sa posture vers vous et l'empêcher de reculer la tête."
+      ],
+      "common_mistakes": [
+        "Saisir les revers trop bas sur la poitrine : les poignets doivent être proches des carotides.",
+        "Écarter les coudes vers l'extérieur au lieu de les tirer bas et vers vos propres flancs."
       ]
     },
     "hadaka-jime": {
@@ -3175,6 +3694,14 @@
           "title": "EIJC 2025 Kata - 54382853728",
           "credit": "Edmonton International Judo Championship · Public domain"
         }
+      ],
+      "destabilize": [
+        "Prendre le dos d'uke (en tortue ou assis) et passer un bras sous son menton en le faisant basculer sur le côté.",
+        "Si uke baisse le menton pour défendre, utiliser le tranchant du poignet sous le nez ou passer par le coin du menton."
+      ],
+      "common_mistakes": [
+        "Tirer vers l'arrière uniquement avec les bras sans bomber le torse ni contrôler les hanches avec les jambes.",
+        "Croiser les chevilles devant uke (risque de clé de cheville) : placer les crochets à l'intérieur des cuisses."
       ]
     },
     "kata-ha-jime": {
@@ -3202,6 +3729,14 @@
           "title": "Kataha-jime illustration",
           "credit": "Jdcollins13 · CC BY-SA 3.0"
         }
+      ],
+      "destabilize": [
+        "Depuis le dos ou la tortue, glisser une main au revers opposé et passer l'autre main sous l'aisselle pour lever son bras.",
+        "Tirer uke sur le côté vers le bras piégé pour l'empêcher de tourner et de défendre."
+      ],
+      "common_mistakes": [
+        "Ne pas monter suffisamment la main derrière la nuque d'uke.",
+        "Laisser uke abaisser son épaule piégée et libérer son bras."
       ]
     },
     "okuri-eri-jime": {
@@ -3247,6 +3782,14 @@
           "title": "Judo at the 2016 Summer Paralympics – Men's 73 kg, Gasimov vs Solovey 11",
           "credit": "Ilgar Jafarov · CC BY-SA 4.0"
         }
+      ],
+      "destabilize": [
+        "Prendre le dos d'uke et ouvrir son col avec la main opposée pour glisser l'avant-bras profondément sur sa carotide.",
+        "Basculer uke vers le côté de la main qui étrangle pour l'empêcher de tourner."
+      ],
+      "common_mistakes": [
+        "Saisir le revers trop lâche, laissant de l'espace devant le cou.",
+        "Oublier de tirer l'autre revers vers le bas pour tendre le tissu."
       ]
     },
     "sankaku-jime": {
@@ -3292,6 +3835,14 @@
           "title": "Image938-triangle choke",
           "credit": "Public domain"
         }
+      ],
+      "destabilize": [
+        "Isoler un bras devant vous et rentrer l'autre contre son buste (un bras dedans, un bras dehors), puis lancer les jambes autour de sa nuque.",
+        "Tirer la tête d'uke vers le bas et couper l'angle à 90° avec le corps pour fermer le triangle."
+      ],
+      "common_mistakes": [
+        "Laisser l'épaule du bras piégé en dehors du triangle : elle doit être ramenée contre son propre cou.",
+        "Rester face à uke au lieu de pivoter sur le côté et de serrer les genoux."
       ]
     },
     "katate-jime": {
@@ -3337,6 +3888,14 @@
           "title": "Ushiro juji jime",
           "credit": "LawBasics · CC BY-SA 4.0"
         }
+      ],
+      "destabilize": [
+        "Ouvrir un revers profondément pendant qu'uke défend une position de contrôle latéral ou en tortue.",
+        "Passer l'autre main derrière sa nuque ou pousser sa tête vers le revers pour fermer l'espace."
+      ],
+      "common_mistakes": [
+        "Ne pas enfoncer la main assez loin dans le col avant de tourner le poignet.",
+        "Relâcher le contrôle du buste d'uke qui peut alors rouler."
       ]
     },
     "ryote-jime": {
@@ -3357,7 +3916,15 @@
         },
         "mistakes_and_counters": []
       },
-      "images": []
+      "images": [],
+      "destabilize": [
+        "Enfermer les deux mains profondément dans les deux revers (pouces à l'extérieur) alors qu'uke est sur le dos ou à genoux.",
+        "Tirer les coudes vers le bas tout en pivotant les poignets vers l'intérieur."
+      ],
+      "common_mistakes": [
+        "Pousser simplement avec les poings sans effectuer la rotation des poignets contre le cou.",
+        "Laisser les bras tendus loin du buste."
+      ]
     },
     "sode-guruma-jime": {
       "name": "Sode-guruma-jime",
@@ -3402,6 +3969,14 @@
           "title": "Army combatives-ezekiel choke",
           "credit": "807th Medical Command (Deployment Support) · CC BY 2.0"
         }
+      ],
+      "destabilize": [
+        "Depuis la position montée ou sous la garde, glisser un bras derrière la tête d'uke et saisir l'intérieur de sa propre manche.",
+        "Passer l'autre avant-bras devant sa gorge pour couper l'espace."
+      ],
+      "common_mistakes": [
+        "Saisir sa manche trop près du coude : saisir près du poignet pour garder la longueur de levier.",
+        "Oublier d'appuyer le poids du buste pour empêcher uke de relever la tête."
       ]
     },
     "tsukkomi-jime": {
@@ -3429,6 +4004,14 @@
           "title": "ArmyMilCombativesChokehold",
           "credit": "US Army serviceman · Public domain"
         }
+      ],
+      "destabilize": [
+        "Saisir les deux revers profondément (pouces vers le bas/l'intérieur) quand uke est en garde fermée ou dos au sol.",
+        "Avancer le poids du corps et pousser les poignets vers le tapis de chaque côté du cou."
+      ],
+      "common_mistakes": [
+        "Pousser trop haut sur la mâchoire au lieu de viser la base du cou.",
+        "Garder les bras trop écartés, permettant à uke de glisser les mains entre vos avant-bras."
       ]
     }
   }

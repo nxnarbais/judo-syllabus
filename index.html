@@ -230,7 +230,7 @@
               <article
                 class="tech-card"
                 :class="{ mastered: isMastered(item.id) }"
-                x-data="{ showMistakes: false, tech: getTech(item.id) }"
+                x-data="{ activeHint: 'mechanics', showMistakeVideos: false, tech: getTech(item.id) }"
               >
                 <div class="card-header">
                   <div class="card-titles">
@@ -363,7 +363,10 @@
                     @click="openVideo(tech)"
                   >
                     <span class="video-trigger-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+                      <svg viewBox="0 0 24 24">
+                        <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
+                        <path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                      </svg>
                     </span>
                     <span class="video-trigger-label">Voir la vidéo</span>
                     <span class="video-trigger-channel" x-text="tech.videos.baseline.channel || 'YouTube'"></span>
@@ -384,13 +387,108 @@
                   </div>
                 </template>
 
-                <div x-show="(tech.mechanics || []).length">
-                  <p class="section-label">Points clés</p>
-                  <ol class="mechanics-list">
-                    <template x-for="(point, pIdx) in (tech.mechanics || [])" :key="pIdx">
-                      <li x-text="point"></li>
-                    </template>
-                  </ol>
+                <div
+                  class="card-hints"
+                  x-show="(tech.mechanics || []).length > 0 || (tech.destabilize || []).length > 0 || (tech.common_mistakes || []).length > 0"
+                >
+                  <template x-if="(tech.mechanics || []).length > 0">
+                    <div class="hint-block">
+                      <button
+                        type="button"
+                        class="hint-toggle is-mechanics"
+                        :aria-expanded="activeHint === 'mechanics'"
+                        @click="activeHint = activeHint === 'mechanics' ? null : 'mechanics'"
+                      >
+                        <span class="hint-toggle-label">
+                          <span>Points clés</span>
+                          <span class="hint-count" x-text="tech.mechanics.length"></span>
+                        </span>
+                        <svg class="chevron" :class="{ open: activeHint === 'mechanics' }" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+
+                      <div
+                        class="hint-collapse"
+                        :class="{ 'is-open': activeHint === 'mechanics' }"
+                        :inert="activeHint !== 'mechanics'"
+                      >
+                        <div class="hint-collapse-inner">
+                          <div class="hint-body is-mechanics">
+                            <ol class="mechanics-list">
+                              <template x-for="(point, pIdx) in tech.mechanics" :key="pIdx">
+                                <li x-text="point"></li>
+                              </template>
+                            </ol>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+
+                  <template x-if="(tech.destabilize || []).length > 0">
+                    <div class="hint-block">
+                      <button
+                        type="button"
+                        class="hint-toggle is-destabilize"
+                        :aria-expanded="activeHint === 'destabilize'"
+                        @click="activeHint = activeHint === 'destabilize' ? null : 'destabilize'"
+                      >
+                        <span class="hint-toggle-label">
+                          <span>Comment déséquilibrer</span>
+                          <span class="hint-count" x-text="tech.destabilize.length"></span>
+                        </span>
+                        <svg class="chevron" :class="{ open: activeHint === 'destabilize' }" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+
+                      <div
+                        class="hint-collapse"
+                        :class="{ 'is-open': activeHint === 'destabilize' }"
+                        :inert="activeHint !== 'destabilize'"
+                      >
+                        <div class="hint-collapse-inner">
+                          <div class="hint-body is-destabilize">
+                            <ul class="hint-list">
+                              <template x-for="(tip, tIdx) in tech.destabilize" :key="tIdx">
+                                <li x-text="tip"></li>
+                              </template>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+
+                  <template x-if="(tech.common_mistakes || []).length > 0">
+                    <div class="hint-block">
+                      <button
+                        type="button"
+                        class="hint-toggle is-mistakes"
+                        :aria-expanded="activeHint === 'mistakes'"
+                        @click="activeHint = activeHint === 'mistakes' ? null : 'mistakes'"
+                      >
+                        <span class="hint-toggle-label">
+                          <span>Erreurs fréquentes</span>
+                          <span class="hint-count" x-text="tech.common_mistakes.length"></span>
+                        </span>
+                        <svg class="chevron" :class="{ open: activeHint === 'mistakes' }" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      </button>
+
+                      <div
+                        class="hint-collapse"
+                        :class="{ 'is-open': activeHint === 'mistakes' }"
+                        :inert="activeHint !== 'mistakes'"
+                      >
+                        <div class="hint-collapse-inner">
+                          <div class="hint-body is-mistakes">
+                            <ul class="hint-list">
+                              <template x-for="(mistake, mIdx) in tech.common_mistakes" :key="mIdx">
+                                <li x-text="mistake"></li>
+                              </template>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
                 </div>
 
                 <template x-if="(tech.videos?.mistakes_and_counters || []).length > 0">
@@ -398,14 +496,14 @@
                     <button
                       type="button"
                       class="mistakes-toggle"
-                      :aria-expanded="showMistakes"
-                      @click="showMistakes = !showMistakes"
+                      :aria-expanded="showMistakeVideos"
+                      @click="showMistakeVideos = !showMistakeVideos"
                     >
-                      <span x-text="`Erreurs fréquentes & contres (${tech.videos.mistakes_and_counters.length})`"></span>
-                      <svg class="chevron" :class="{ open: showMistakes }" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                      <span x-text="`Vidéos erreurs & contres (${tech.videos.mistakes_and_counters.length})`"></span>
+                      <svg class="chevron" :class="{ open: showMistakeVideos }" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                     </button>
 
-                    <div class="mistakes-body" x-show="showMistakes" x-transition.opacity>
+                    <div class="mistakes-body" x-show="showMistakeVideos" x-transition.opacity>
                       <template x-for="(m, mIdx) in tech.videos.mistakes_and_counters" :key="mIdx">
                         <div class="mistake-item">
                           <a
