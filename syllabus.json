@@ -3,12 +3,12 @@
     "title": "Ceintures Judo Club Marly",
     "subtitle": "Progression du Dojo & Programme officiel SJV / ASJ",
     "language": "fr",
-    "updated_at": "2026-11-20"
+    "updated_at": "2026-12-04"
   },
   "tracks": {
     "dojo": {
       "id": "dojo",
-      "label": "Programme du Dojo (Chevrons)",
+      "label": "Programme du Dojo",
       "description": "Progression affichée au dojo avec chevrons intermédiaires et ceintures.",
       "belts": [
         {
@@ -687,7 +687,12 @@
         "Kake : faucher fortement l'arrière de la cuisse d'uke avec la jambe droite tendue, orteils pointés."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "大外刈 / O-soto-gari",
+          "url": "https://www.youtube.com/watch?v=c-A_nP7mKAc",
+          "youtube_id": "c-A_nP7mKAc",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -727,7 +732,12 @@
         "Kake : poursuivre la rotation des mains en volant de voiture pour faire basculer uke."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "膝車 / Hiza-guruma",
+          "url": "https://www.youtube.com/watch?v=JPJx9-oAVns",
+          "youtube_id": "JPJx9-oAVns",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -767,7 +777,12 @@
         "Kake : pivoter rapidement les hanches sans soulever complètement uke, en gardant les jambes toniques."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "浮腰 / Uki-goshi",
+          "url": "https://www.youtube.com/watch?v=bPKwtB4lyOQ",
+          "youtube_id": "bPKwtB4lyOQ",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -807,7 +822,12 @@
         "Kake : faucher en arc de cercle au ras du tatami tout en dirigeant le buste d'uke vers l'arrière."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "大内刈 / O-uchi-gari",
+          "url": "https://www.youtube.com/watch?v=0itJFhV9pDQ",
+          "youtube_id": "0itJFhV9pDQ",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -847,7 +867,12 @@
         "Kake : balayer le pied dans la direction des orteils d'uke en accompagnant avec les mains."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "小内刈 / Ko-uchi-gari",
+          "url": "https://www.youtube.com/watch?v=3Jb3tZvr9Ng",
+          "youtube_id": "3Jb3tZvr9Ng",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -881,7 +906,12 @@
         "Kake : projeter avec les mains vers le bas-avant en explosant sur les appuis."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "体落 / Tai-otoshi",
+          "url": "https://www.youtube.com/watch?v=4x6S3Q-Ktv8",
+          "youtube_id": "4x6S3Q-Ktv8",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -921,7 +951,12 @@
         "Kake : faucher dans la direction où pointent ses orteils en tassant ses épaules vers le tapis."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "小外刈 / Ko-soto-gari",
+          "url": "https://www.youtube.com/watch?v=jeQ541ScLB4",
+          "youtube_id": "jeQ541ScLB4",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -961,7 +996,12 @@
         "Kake : soulever légèrement le crochet tout en poussant uke vers l'arrière."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "小外掛 / Ko-soto-gake",
+          "url": "https://www.youtube.com/watch?v=8b6kY4s4zH4",
+          "youtube_id": "8b6kY4s4zH4",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -995,7 +1035,12 @@
         "Kake : pousser dans les jambes et pivoter les épaules pour projeter par-dessus la hanche."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "大腰 / O-goshi",
+          "url": "https://www.youtube.com/watch?v=yhu1mfy2vJ4",
+          "youtube_id": "yhu1mfy2vJ4",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1035,7 +1080,12 @@
         "Kake : tendre les jambes et tirer vers le bas-avant par-dessus l'épaule."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "一本背負投 / Ippon-seoi-nage",
+          "url": "https://www.youtube.com/watch?v=FQnOlCxo4oI",
+          "youtube_id": "FQnOlCxo4oI",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1069,7 +1119,12 @@
         "Kake : balayer au ras du tatami tout en tournant le buste d'uke avec les mains."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "出足払 / De-ashi-harai",
+          "url": "https://www.youtube.com/watch?v=4BUUvqxi_Kk",
+          "youtube_id": "4BUUvqxi_Kk",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1109,7 +1164,12 @@
         "Kake : réunir les deux pieds d'uke dans le mouvement et tirer vers le bas avec les mains."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "送足払 / Okuri-ashi-harai",
+          "url": "https://www.youtube.com/watch?v=nw1ZdRjrdRI",
+          "youtube_id": "nw1ZdRjrdRI",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1149,7 +1209,12 @@
         "Kake : charger uke sur les hanches et projeter par extension des jambes et rotation."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "釣込腰 / Tsurikomi-goshi",
+          "url": "https://www.youtube.com/watch?v=McfzA0yRVt4",
+          "youtube_id": "McfzA0yRVt4",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1183,7 +1248,12 @@
         "Kake : balayer la jambe externe d'uke vers l'arrière tout en basculant le buste."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "払腰 / Harai-goshi",
+          "url": "https://www.youtube.com/watch?v=qTo8HlAAkOo",
+          "youtube_id": "qTo8HlAAkOo",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1223,7 +1293,12 @@
         "Kake : soulever et faire tourner le haut du corps d'uke par-dessus le point de blocage."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "支釣込足 / Sasae-tsurikomi-ashi",
+          "url": "https://www.youtube.com/watch?v=699i--pvYmE",
+          "youtube_id": "699i--pvYmE",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1257,7 +1332,12 @@
         "Kake : charger uke sur le dos et projeter en poussant sur les jambes."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "背負投 / Seoi-nage",
+          "url": "https://www.youtube.com/watch?v=zIq0xI0ogxk",
+          "youtube_id": "zIq0xI0ogxk",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1291,7 +1371,12 @@
         "Kake : faucher vers le haut et l'arrière en plongeant le buste et en tirant la manche."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "内股 / Uchi-mata",
+          "url": "https://www.youtube.com/watch?v=iUpSu5J-bgw",
+          "youtube_id": "iUpSu5J-bgw",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1331,7 +1416,12 @@
         "Kake : s'enrouler sur le côté en entraînant uke vers le sol."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "小内巻込 / Ko-uchi-makikomi",
+          "url": "https://www.youtube.com/watch?v=_1eygIXLD_w",
+          "youtube_id": "_1eygIXLD_w",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": []
@@ -1346,7 +1436,12 @@
         "Kake : dérouler le dos au sol et pousser avec la jambe vers le haut-arrière pour projeter par-dessus soi."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "巴投 / Tomoe-nage",
+          "url": "https://www.youtube.com/watch?v=880WbHvHv6A",
+          "youtube_id": "880WbHvHv6A",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1386,7 +1481,12 @@
         "Kake : tirer uke par-dessus la jambe tendue en gardant le contrôle des deux mains."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "横落 / Yoko-otoshi",
+          "url": "https://www.youtube.com/watch?v=MnNG67pF_a0",
+          "youtube_id": "MnNG67pF_a0",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1420,7 +1520,12 @@
         "Kake : se laisser tomber sur le côté en tirant uke vers l'arrière."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "谷落 / Tani-otoshi",
+          "url": "https://www.youtube.com/watch?v=3b9Me3Fohpk",
+          "youtube_id": "3b9Me3Fohpk",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1460,7 +1565,12 @@
         "Kake : tirer uke vers le bas-avant sans le soulever sur le dos."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "背負落 / Seoi-otoshi",
+          "url": "https://www.youtube.com/watch?v=vu1TMVNnq34",
+          "youtube_id": "vu1TMVNnq34",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1500,7 +1610,12 @@
         "Kake : détendre la jambe en ressort tout en projetant avec les hanches et les bras."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "跳腰 / Hane-goshi",
+          "url": "https://www.youtube.com/watch?v=M9_7De6A1kk",
+          "youtube_id": "M9_7De6A1kk",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1534,7 +1649,12 @@
         "Kake : faire pivoter uke par-dessus la jambe tendue en tournant les épaules."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "足車 / Ashi-guruma",
+          "url": "https://www.youtube.com/watch?v=ROeayhvom9U",
+          "youtube_id": "ROeayhvom9U",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1574,7 +1694,12 @@
         "Kake : soulever uke en cuillère et le projeter vers l'arrière."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "掬投 / Sukui-nage",
+          "url": "https://www.youtube.com/watch?v=vU6aJ2kFxoI",
+          "youtube_id": "vU6aJ2kFxoI",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1614,7 +1739,12 @@
         "Kake : soulever uke verticalement et le déposer sur le dos devant soi."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "後腰 / Ushiro-goshi",
+          "url": "https://www.youtube.com/watch?v=ORIYstuxYT8",
+          "youtube_id": "ORIYstuxYT8",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1654,7 +1784,12 @@
         "Kake : tirer les jambes vers soi tout en poussant avec l'épaule."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "双手刈 / Morote-gari",
+          "url": "https://www.youtube.com/watch?v=BHLQS4K85bs",
+          "youtube_id": "BHLQS4K85bs",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1676,7 +1811,12 @@
         "Kake : faire basculer uke par-dessus la jambe comme autour d'un axe."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "大車 / O-guruma",
+          "url": "https://www.youtube.com/watch?v=SnZciTAY9vc",
+          "youtube_id": "SnZciTAY9vc",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1716,7 +1856,12 @@
         "Kake : soulever en rotation et projeter uke par-dessus son épaule."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "Te-guruma - Demo",
+          "url": "https://www.youtube.com/watch?v=P-4HUgB_rK4",
+          "youtube_id": "P-4HUgB_rK4",
+          "channel": "Efficient Judo"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1738,7 +1883,12 @@
         "Kake : projeter uke par-dessus sa hanche vers l'avant."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "移腰 / Utsuri-goshi",
+          "url": "https://www.youtube.com/watch?v=4pQd_bEnlf0",
+          "youtube_id": "4pQd_bEnlf0",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1760,7 +1910,12 @@
         "Kake : soulever la jambe saisie et pousser uke vers l'arrière."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "朽木倒 / Kuchiki-taoshi",
+          "url": "https://www.youtube.com/watch?v=ZNL47q1aJNY",
+          "youtube_id": "ZNL47q1aJNY",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": []
@@ -1775,7 +1930,12 @@
         "Kake : s'enrouler vers l'avant-côté au sol pour entraîner uke par-dessus le corps."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "外巻込 / Soto-makikomi",
+          "url": "https://www.youtube.com/watch?v=bWG9O1BVKtQ",
+          "youtube_id": "bWG9O1BVKtQ",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1809,7 +1969,12 @@
         "Kake : enrouler le buste vers le tatami en prolongeant la poussée de la jambe."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "跳巻込 / Hane-makikomi",
+          "url": "https://www.youtube.com/watch?v=6CRBGLGz9j8",
+          "youtube_id": "6CRBGLGz9j8",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1831,7 +1996,12 @@
         "Kake : projeter uke en diagonale avant dans la continuité de sa chute."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "浮技 / Uki-waza",
+          "url": "https://www.youtube.com/watch?v=weVOpJ63gII",
+          "youtube_id": "weVOpJ63gII",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1871,7 +2041,12 @@
         "Kake : basculer sur le dos en tirant le bras d'uke et en soulevant avec le crochet."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "隅返 / Sumi-gaeshi",
+          "url": "https://www.youtube.com/watch?v=5VhduA5xkbA",
+          "youtube_id": "5VhduA5xkbA",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1911,7 +2086,12 @@
         "Kake : tirer fermement à la ceinture et pousser avec la jambe pour le retourner."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "引込返 / Hikikomi-gaeshi",
+          "url": "https://www.youtube.com/watch?v=92zUYWBp5N8",
+          "youtube_id": "92zUYWBp5N8",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": []
@@ -1926,7 +2106,12 @@
         "Kake : tendre les jambes et faire basculer uke par-dessus les épaules."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "肩車 / Kata-guruma",
+          "url": "https://www.youtube.com/watch?v=cnHRhSy8yi4",
+          "youtube_id": "cnHRhSy8yi4",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -1966,7 +2151,12 @@
         "Kake : cambrer le dos en extension et projeter uke par-dessus l'épaule."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "裏投 / Ura-nage",
+          "url": "https://www.youtube.com/watch?v=Fgi9b8DJ5sQ",
+          "youtube_id": "Fgi9b8DJ5sQ",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2006,7 +2196,12 @@
         "Kake : faire passer uke en roue par-dessus son propre corps."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "横車 / Yoko-guruma",
+          "url": "https://www.youtube.com/watch?v=MehP6I5cY2c",
+          "youtube_id": "MehP6I5cY2c",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2046,7 +2241,12 @@
         "Kake : faire rouler uke par-dessus la hanche en tirant la manche vers le sol."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "腰車 / Koshi-guruma",
+          "url": "https://www.youtube.com/watch?v=SU7Id6uVJ44",
+          "youtube_id": "SU7Id6uVJ44",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2086,7 +2286,12 @@
         "Kake : soulever à la ceinture et projeter par-dessus la hanche."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "釣腰 / Tsuri-goshi",
+          "url": "https://www.youtube.com/watch?v=51Htlp7xEvE",
+          "youtube_id": "51Htlp7xEvE",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2126,7 +2331,12 @@
         "Kake : accompagner la rotation des mains pour faire chuter uke en arc."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "払釣込足 / Harai-tsurikomi-ashi",
+          "url": "https://www.youtube.com/watch?v=gGPXvWL8VbE",
+          "youtube_id": "gGPXvWL8VbE",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2148,7 +2358,12 @@
         "Kake : projeter uke vers le sol uniquement par l'action des mains."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "浮落 / Uki-otoshi",
+          "url": "https://www.youtube.com/watch?v=6H5tmncOY4Q",
+          "youtube_id": "6H5tmncOY4Q",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2188,7 +2403,12 @@
         "Kake : projeter uke par-dessus la jambe en arc vers l'arrière."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "大外車 / O-soto-guruma",
+          "url": "https://www.youtube.com/watch?v=92KbCm6pQeI",
+          "youtube_id": "92KbCm6pQeI",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2222,7 +2442,12 @@
         "Kake : faire basculer uke par-dessus soi dans la direction du mouvement."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "横分 / Yoko-wakare",
+          "url": "https://www.youtube.com/watch?v=bp1tscHlePI",
+          "youtube_id": "bp1tscHlePI",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2244,7 +2469,12 @@
         "Kake : abaisser et diriger uke vers son angle arrière mort avec les deux mains."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "隅落 / Sumi-otoshi",
+          "url": "https://www.youtube.com/watch?v=lLU9wv52ni0",
+          "youtube_id": "lLU9wv52ni0",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2284,7 +2514,12 @@
         "Kake : tirer fermement les épaules d'uke vers le sol."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "横掛 / Yoko-gake",
+          "url": "https://www.youtube.com/watch?v=tP1Sj1uDfSo",
+          "youtube_id": "tP1Sj1uDfSo",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2324,7 +2559,12 @@
         "Pression : tête baissée vers uke et poitrine collée pour empêcher le pont ou la sortie."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "袈裟固 / Kesa-gatame",
+          "url": "https://www.youtube.com/watch?v=NDaQuJOFBYk",
+          "youtube_id": "NDaQuJOFBYk",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2346,7 +2586,12 @@
         "Pression : bloquer l'épaule d'uke au tatami pour éviter qu'il ne tourne."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "崩袈裟固 / Kuzure-kesa-gatame",
+          "url": "https://www.youtube.com/watch?v=Q2fb9jaoUFQ",
+          "youtube_id": "Q2fb9jaoUFQ",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2368,7 +2613,12 @@
         "Pression : caler une jambe écartée pour stabiliser la base et fixer les épaules."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "肩固 / Kata-gatame",
+          "url": "https://www.youtube.com/watch?v=zQR3IOXxO_Q",
+          "youtube_id": "zQR3IOXxO_Q",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2408,7 +2658,12 @@
         "Pression : coller les coudes aux flancs d'uke pour bloquer tout retournement."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "上四方固 / Kami-shiho-gatame",
+          "url": "https://www.youtube.com/watch?v=HFuMjOv0WN8",
+          "youtube_id": "HFuMjOv0WN8",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2448,7 +2703,12 @@
         "Pression : garder le poids du buste sur la poitrine d'uke."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "崩上四方固 / Kuzure-kami-shiho-gatame",
+          "url": "https://www.youtube.com/watch?v=YUrogQWdwiY",
+          "youtube_id": "YUrogQWdwiY",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2470,7 +2730,12 @@
         "Pression : poitrine lourde sur le sternum pour couper la reprise de garde."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "横四方固 / Yoko-shiho-gatame",
+          "url": "https://www.youtube.com/watch?v=TT7XJVSEQxA",
+          "youtube_id": "TT7XJVSEQxA",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2510,7 +2775,12 @@
         "Pression : garder le centre de gravité bas et les mains actives pour contrer le pont."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "縦四方固 / Tate-shiho-gatame",
+          "url": "https://www.youtube.com/watch?v=55-rFmBx53g",
+          "youtube_id": "55-rFmBx53g",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2550,7 +2820,12 @@
         "Finalisation : coller le coude au flanc d'uke et effectuer une rotation progressive vers l'épaule."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "腕緘 / Ude-garami",
+          "url": "https://www.youtube.com/watch?v=AIlTvZb4RlE",
+          "youtube_id": "AIlTvZb4RlE",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2590,7 +2865,12 @@
         "Finalisation : tirer le bras vers la poitrine tout en poussant doucement les hanches vers le haut."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "腕挫十字固 / Ude-hishigi-juji-gatame",
+          "url": "https://www.youtube.com/watch?v=OWgSOlCuMXw",
+          "youtube_id": "OWgSOlCuMXw",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2630,7 +2910,12 @@
         "Finalisation : exercer une pression contrôlée sur l'articulation du coude vers le bas."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "腕挫腋固 / Ude-hishigi-waki-gatame",
+          "url": "https://www.youtube.com/watch?v=8F5p1zuJRG0",
+          "youtube_id": "8F5p1zuJRG0",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2664,7 +2949,12 @@
         "Finalisation : tendre le bras en poussant progressivement sur le coude."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "腕挫腕固 / Ude-hishigi-ude-gatame",
+          "url": "https://www.youtube.com/watch?v=SBf0aTma1VI",
+          "youtube_id": "SBf0aTma1VI",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2704,7 +2994,12 @@
         "Finalisation : tirer le poignet vers soi contre le genou."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "腕挫膝固 / Ude-hishigi-hiza-gatame",
+          "url": "https://www.youtube.com/watch?v=H2HtAJdiJcE",
+          "youtube_id": "H2HtAJdiJcE",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2726,7 +3021,12 @@
         "Finalisation : tirer le poignet en extension contre la jambe."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "腕挫脚固 / Ude-hishigi-ashi-gatame",
+          "url": "https://www.youtube.com/watch?v=ClY7g_pX-4s",
+          "youtube_id": "ClY7g_pX-4s",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": []
@@ -2741,7 +3041,12 @@
         "Finalisation : abaisser le bassin tout en tirant le poignet vers le haut."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "腕挫腹固 / Ude-hishigi-hara-gatame",
+          "url": "https://www.youtube.com/watch?v=ZzEycg8R_9M",
+          "youtube_id": "ZzEycg8R_9M",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": []
@@ -2756,7 +3061,12 @@
         "Finalisation : serrer les cuisses et exercer une pression sur le coude contre la hanche."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "腕挫三角固 / Ude-hishigi-sankaku-gatame",
+          "url": "https://www.youtube.com/watch?v=WefAmW4azhk",
+          "youtube_id": "WefAmW4azhk",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2778,7 +3088,12 @@
         "Finalisation : effectuer une pression progressive sur l'articulation."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "腕挫手固 / Ude-hishigi-te-gatame",
+          "url": "https://www.youtube.com/watch?v=6DnvhY0tQVM",
+          "youtube_id": "6DnvhY0tQVM",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2800,7 +3115,12 @@
         "Finalisation : tirer vers soi en tournant les poignets pour comprimer les carotides."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "並十字絞 / Nami-juji-jime",
+          "url": "https://www.youtube.com/watch?v=k2cHry9HByQ",
+          "youtube_id": "k2cHry9HByQ",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2840,7 +3160,12 @@
         "Finalisation : serrer les coudes vers l'arrière et soulever légèrement le buste."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "裸絞 / Hadaka-jime",
+          "url": "https://www.youtube.com/watch?v=9f0n8jez7iA",
+          "youtube_id": "9f0n8jez7iA",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2862,7 +3187,12 @@
         "Finalisation : pousser la tête vers l'avant tout en tirant le revers."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "片羽絞 / Kataha-jime",
+          "url": "https://www.youtube.com/watch?v=yaTGgRjnwB8",
+          "youtube_id": "yaTGgRjnwB8",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2884,7 +3214,12 @@
         "Finalisation : tirer les deux mains dans des directions opposées en ouvrant la poitrine."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "送襟絞 / Okuri-eri-jime",
+          "url": "https://www.youtube.com/watch?v=EiqyoVcIAi8",
+          "youtube_id": "EiqyoVcIAi8",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2924,7 +3259,12 @@
         "Finalisation : serrer les cuisses et tirer doucement la tête vers le bas."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "三角絞 / Sankaku-jime",
+          "url": "https://www.youtube.com/watch?v=lq1CUBRAm7s",
+          "youtube_id": "lq1CUBRAm7s",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -2964,7 +3304,12 @@
         "Finalisation : appliquer le tranchant du poignet sur le côté du cou."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "片手絞 / Katate-jime",
+          "url": "https://www.youtube.com/watch?v=cHeIs-fSqwE",
+          "youtube_id": "cHeIs-fSqwE",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -3004,7 +3349,12 @@
         "Finalisation : comprimer les carotides vers l'intérieur."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "両手絞 / Ryote-jime",
+          "url": "https://www.youtube.com/watch?v=-RHC4V7TQiY",
+          "youtube_id": "-RHC4V7TQiY",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": []
@@ -3019,7 +3369,12 @@
         "Finalisation : étendre les deux avant-bras en ciseaux."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "袖車絞 / Sode-guruma-jime",
+          "url": "https://www.youtube.com/watch?v=E3nvQzClcAU",
+          "youtube_id": "E3nvQzClcAU",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
@@ -3059,7 +3414,12 @@
         "Finalisation : pousser vers le bas et l'avant contre les côtés du cou."
       ],
       "videos": {
-        "baseline": null,
+        "baseline": {
+          "title": "突込絞 / Tsukkomi-jime",
+          "url": "https://www.youtube.com/watch?v=dKKpnD3eLcY",
+          "youtube_id": "dKKpnD3eLcY",
+          "channel": "KODOKAN"
+        },
         "mistakes_and_counters": []
       },
       "images": [
