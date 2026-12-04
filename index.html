@@ -240,11 +240,17 @@
                       <span x-show="tech.category" x-text="` · ${tech.category}`"></span>
                     </p>
                   </div>
-                  <span
-                    class="badge-group"
-                    :class="item.group === 'Nage-waza' ? 'nage' : 'katame'"
-                    x-text="item.group === 'Nage-waza' ? 'Debout' : 'Sol'"
-                  ></span>
+                  <button
+                    type="button"
+                    class="mastered-check-btn"
+                    :class="{ active: isMastered(item.id) }"
+                    :aria-pressed="isMastered(item.id)"
+                    :aria-label="isMastered(item.id) ? `${tech.name} — Acquise (cliquer pour retirer)` : `${tech.name} — Marquer comme acquise`"
+                    :title="isMastered(item.id) ? 'Acquise (cliquer pour retirer)' : 'Marquer comme acquise'"
+                    @click="toggleMastered(item.id, tech.name)"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                  </button>
                 </div>
                 <span class="tech-note" x-show="item.note" x-text="item.note"></span>
 
@@ -351,28 +357,17 @@
                 </template>
 
                 <template x-if="tech.videos?.baseline?.youtube_id">
-                  <a
-                    class="video-link"
-                    :href="tech.videos.baseline.url"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    class="video-trigger"
+                    @click="openVideo(tech)"
                   >
-                    <div class="video-thumb-wrap">
-                      <img
-                        class="video-thumb"
-                        :src="`https://i.ytimg.com/vi/${tech.videos.baseline.youtube_id}/hqdefault.jpg`"
-                        :alt="tech.videos.baseline.title || tech.name"
-                        loading="lazy"
-                      />
-                      <span class="play-circle" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
-                      </span>
-                    </div>
-                    <div class="video-meta">
-                      <span class="video-title" x-text="tech.videos.baseline.title"></span>
-                      <span class="video-channel" x-text="tech.videos.baseline.channel || 'YouTube'"></span>
-                    </div>
-                  </a>
+                    <span class="video-trigger-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+                    </span>
+                    <span class="video-trigger-label">Voir la vidéo</span>
+                    <span class="video-trigger-channel" x-text="tech.videos.baseline.channel || 'YouTube'"></span>
+                  </button>
                 </template>
 
                 <template x-if="!tech.videos?.baseline?.youtube_id">
@@ -380,7 +375,7 @@
                     <span>Pas encore de vidéo validée</span>
                     <a
                       class="yt-search-link"
-                      :href="`https://www.youtube.com/results?search_query=${encodeURIComponent('judo ' + tech.name + ' kodokan')}`"
+                      :href="youtubeSearchUrl(tech.name)"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -427,18 +422,6 @@
                   </div>
                 </template>
 
-                <button
-                  type="button"
-                  class="mastered-toggle"
-                  :class="{ active: isMastered(item.id) }"
-                  :aria-pressed="isMastered(item.id)"
-                  @click="toggleMastered(item.id)"
-                >
-                  <span class="check" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-                  </span>
-                  <span x-text="isMastered(item.id) ? 'Acquise' : 'Marquer comme acquise'"></span>
-                </button>
               </article>
             </template>
           </div>
@@ -453,6 +436,21 @@
       <button type="button" class="link-btn" @click="resetProgress()">Réinitialiser ma progression</button>
     </p>
   </footer>
+
+  <div
+    class="toast"
+    :class="toastKind === 'mastered' ? 'is-mastered' : 'is-removed'"
+    role="status"
+    aria-live="polite"
+    x-show="toastVisible"
+    x-transition.opacity.duration.200ms
+    x-cloak
+  >
+    <span class="toast-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+    </span>
+    <span class="toast-text" x-text="toastMessage"></span>
+  </div>
 
   <dialog
     id="glossary-dialog"
@@ -750,6 +748,64 @@
   </dialog>
 
   <dialog
+    id="video-dialog"
+    class="video-dialog"
+    closedby="any"
+    aria-labelledby="video-dialog-title"
+    x-ref="videoDialog"
+    @close="videoModal = null"
+  >
+    <template x-if="videoModal">
+      <div class="video-dialog-inner">
+        <div class="lightbox-header">
+          <div>
+            <h2 id="video-dialog-title" class="lightbox-title" x-text="videoModal.name"></h2>
+            <p class="lightbox-subtitle">
+              <span x-text="videoModal.video.title"></span>
+              <span x-show="videoModal.video.channel" x-text="` · ${videoModal.video.channel}`"></span>
+            </p>
+          </div>
+          <button type="button" class="glossary-close" @click="$refs.videoDialog.close()" aria-label="Fermer la vidéo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <div class="video-dialog-stage">
+          <iframe
+            class="video-iframe"
+            :src="youtubeEmbedUrl(videoModal.video)"
+            :title="videoModal.video.title || videoModal.name"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="video-dialog-footer">
+          <a
+            class="video-dialog-link"
+            :href="videoModal.video.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Ouvrir sur YouTube</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a
+            class="yt-search-link video-dialog-more"
+            :href="youtubeSearchUrl(videoModal.name)"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Plus de vidéos sur YouTube</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </template>
+  </dialog>
+
+  <dialog
     id="flashcards-dialog"
     class="flashcards-dialog"
     closedby="any"
@@ -861,11 +917,55 @@
           <div class="fc-prompt">
             <template x-if="currentFlashcard.promptType === 'image-to-name'">
               <div class="fc-prompt-img-wrap">
-                <img
-                  class="fc-prompt-img"
-                  :src="currentFlashcard.promptImage.url"
-                  :alt="flashcardSelectedChoice ? `${currentFlashcard.name} — ${currentFlashcard.promptImage.title}` : 'Illustration de technique à identifier'"
-                />
+                <div class="fc-prompt-stage" :class="{ 'has-nav': currentFlashcard.promptImages.length > 1 }">
+                  <button
+                    type="button"
+                    class="carousel-btn fc-prompt-nav prev"
+                    x-show="currentFlashcard.promptImages.length > 1"
+                    @click="stepFlashcardPromptImage(-1)"
+                    aria-label="Image précédente"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+
+                  <img
+                    class="fc-prompt-img"
+                    :src="currentFlashcard.promptImages[currentFlashcard.promptImageIndex]?.url"
+                    :alt="flashcardSelectedChoice ? `${currentFlashcard.name} — ${currentFlashcard.promptImages[currentFlashcard.promptImageIndex]?.title}` : 'Illustration de technique à identifier'"
+                  />
+
+                  <button
+                    type="button"
+                    class="carousel-btn fc-prompt-nav next"
+                    x-show="currentFlashcard.promptImages.length > 1"
+                    @click="stepFlashcardPromptImage(1)"
+                    aria-label="Image suivante"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+
+                  <span
+                    class="fc-img-counter"
+                    x-show="currentFlashcard.promptImages.length > 1"
+                    x-text="`${currentFlashcard.promptImageIndex + 1} / ${currentFlashcard.promptImages.length}`"
+                    aria-live="polite"
+                  ></span>
+                </div>
+
+                <template x-if="currentFlashcard.promptImages.length > 1">
+                  <nav class="carousel-markers" aria-label="Choisir une image">
+                    <template x-for="(img, iIdx) in currentFlashcard.promptImages" :key="`fc-dot-${currentFlashcard.id}-${iIdx}`">
+                      <button
+                        type="button"
+                        class="carousel-dot"
+                        :aria-current="currentFlashcard.promptImageIndex === iIdx ? 'true' : 'false'"
+                        :aria-label="`Image ${iIdx + 1} sur ${currentFlashcard.promptImages.length}`"
+                        @click="setFlashcardPromptImage(iIdx)"
+                      ></button>
+                    </template>
+                  </nav>
+                </template>
+
                 <p class="fc-prompt-hint">Quelle est cette technique ?</p>
               </div>
             </template>
@@ -879,25 +979,20 @@
             </template>
           </div>
 
-          <div
-            :class="currentFlashcard.promptType === 'image-to-name' ? 'fc-choices-text' : 'fc-choices-images'"
-            role="group"
-            aria-label="Choix de réponse"
-          >
-            <template x-for="(choice, cIdx) in currentFlashcard.choices" :key="choice.id">
-              <button
-                type="button"
-                class="fc-choice"
-                :class="{
-                  'fc-choice-img-btn': currentFlashcard.promptType === 'name-to-image',
-                  'correct': flashcardSelectedChoice && choice.id === currentFlashcard.id,
-                  'wrong': flashcardSelectedChoice === choice.id && choice.id !== currentFlashcard.id,
-                  'dimmed': flashcardSelectedChoice && choice.id !== currentFlashcard.id && flashcardSelectedChoice !== choice.id
-                }"
-                :disabled="Boolean(flashcardSelectedChoice)"
-                @click="selectFlashcardChoice(choice.id)"
-              >
-                <template x-if="currentFlashcard.promptType === 'image-to-name'">
+          <template x-if="currentFlashcard.promptType === 'image-to-name'">
+            <div class="fc-choices-text" role="group" aria-label="Choix de réponse">
+              <template x-for="(choice, cIdx) in currentFlashcard.choices" :key="choice.id">
+                <button
+                  type="button"
+                  class="fc-choice"
+                  :class="{
+                    'correct': flashcardSelectedChoice && choice.id === currentFlashcard.id,
+                    'wrong': flashcardSelectedChoice === choice.id && choice.id !== currentFlashcard.id,
+                    'dimmed': flashcardSelectedChoice && choice.id !== currentFlashcard.id && flashcardSelectedChoice !== choice.id
+                  }"
+                  :disabled="Boolean(flashcardSelectedChoice)"
+                  @click="selectFlashcardChoice(choice.id)"
+                >
                   <span class="fc-choice-text">
                     <span class="fc-choice-num" x-text="cIdx + 1"></span>
                     <span class="fc-choice-label">
@@ -905,21 +1000,63 @@
                       <small x-show="flashcardSelectedChoice && choice.french_name" x-text="choice.french_name"></small>
                     </span>
                   </span>
-                </template>
+                </button>
+              </template>
+            </div>
+          </template>
 
-                <template x-if="currentFlashcard.promptType === 'name-to-image'">
-                  <div class="fc-choice-img-inner">
+          <template x-if="currentFlashcard.promptType === 'name-to-image'">
+            <div class="fc-choices-images" role="group" aria-label="Choix de réponse">
+              <template x-for="(choice, cIdx) in currentFlashcard.choices" :key="choice.id">
+                <div
+                  class="fc-choice fc-choice-img-card"
+                  :class="{
+                    'answered': Boolean(flashcardSelectedChoice),
+                    'correct': flashcardSelectedChoice && choice.id === currentFlashcard.id,
+                    'wrong': flashcardSelectedChoice === choice.id && choice.id !== currentFlashcard.id,
+                    'dimmed': flashcardSelectedChoice && choice.id !== currentFlashcard.id && flashcardSelectedChoice !== choice.id
+                  }"
+                >
+                  <button
+                    type="button"
+                    class="fc-choice-img-select"
+                    :disabled="Boolean(flashcardSelectedChoice)"
+                    @click="selectFlashcardChoice(choice.id)"
+                    :aria-label="flashcardSelectedChoice ? choice.name : `Choisir l’option ${cIdx + 1}`"
+                  >
                     <span class="fc-choice-num fc-choice-num-badge" x-text="cIdx + 1"></span>
                     <img
                       class="fc-choice-img"
-                      :src="choice.image.url"
+                      :src="choice.images[choice.imageIndex]?.url"
                       :alt="flashcardSelectedChoice ? choice.name : `Option ${cIdx + 1}`"
                     />
-                  </div>
-                </template>
-              </button>
-            </template>
-          </div>
+                  </button>
+
+                  <template x-if="choice.images.length > 1">
+                    <div class="img-switch-bar" role="group" :aria-label="`Images de l’option ${cIdx + 1}`">
+                      <button
+                        type="button"
+                        class="img-switch-btn"
+                        @click="stepFlashcardChoiceImage(cIdx, -1)"
+                        aria-label="Image précédente"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                      </button>
+                      <span class="img-switch-count" x-text="`${choice.imageIndex + 1} / ${choice.images.length}`"></span>
+                      <button
+                        type="button"
+                        class="img-switch-btn"
+                        @click="stepFlashcardChoiceImage(cIdx, 1)"
+                        aria-label="Image suivante"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                      </button>
+                    </div>
+                  </template>
+                </div>
+              </template>
+            </div>
+          </template>
 
           <div class="fc-feedback" x-show="flashcardSelectedChoice" x-transition.opacity>
             <div class="fc-feedback-info" :class="flashcardSelectedChoice === currentFlashcard.id ? 'ok' : 'ko'">
@@ -1127,30 +1264,63 @@
             <span :style="`width: ${pairsTotalCount ? Math.round((pairsMatchedIds.length / pairsTotalCount) * 100) : 0}%`"></span>
           </div>
 
-          <div class="pairs-grid" role="grid" aria-label="Grille de cartes mémoire">
+          <div class="pairs-grid" :class="{ 'pairs-grid-images': pairsMode === 'image-name' }" role="grid" aria-label="Grille de cartes mémoire">
             <template x-for="card in pairsCards" :key="card.uid">
-              <button
-                type="button"
+              <div
                 class="pairs-card"
+                role="gridcell"
                 :class="{
                   flipped: pairsFlippedUids.includes(card.uid) || pairsMatchedIds.includes(card.pairId),
                   matched: pairsMatchedIds.includes(card.pairId)
                 }"
-                :disabled="pairsLocked || pairsFlippedUids.includes(card.uid) || pairsMatchedIds.includes(card.pairId)"
-                @click="flipPairsCard(card)"
-                :aria-label="(pairsFlippedUids.includes(card.uid) || pairsMatchedIds.includes(card.pairId)) ? card.ariaLabel : `Carte face cachée (${card.kind === 'image' ? 'Image' : (pairsMode === 'image-name' ? 'Nom' : (card.kind === 'jp' ? 'Japonais' : 'Français'))})`"
               >
-                <span class="pairs-card-back" aria-hidden="true">
-                  <span class="pairs-card-back-icon">🥋</span>
+                <button
+                  type="button"
+                  class="pairs-card-back"
+                  :disabled="pairsLocked || pairsFlippedUids.includes(card.uid) || pairsMatchedIds.includes(card.pairId)"
+                  @click="flipPairsCard(card)"
+                  :aria-label="`Carte face cachée (${card.kind === 'image' ? 'Image' : (pairsMode === 'image-name' ? 'Nom' : (card.kind === 'jp' ? 'Japonais' : 'Français'))})`"
+                >
+                  <span class="pairs-card-back-icon" aria-hidden="true">🥋</span>
                   <span
                     class="pairs-card-back-kind"
                     :class="card.kind"
                     x-text="card.kind === 'image' ? 'Image' : (pairsMode === 'image-name' ? 'Nom' : (card.kind === 'jp' ? 'Japonais' : 'Français'))"
                   ></span>
-                </span>
-                <span class="pairs-card-front">
+                </button>
+                <div class="pairs-card-front" :class="{ 'pairs-card-front-img': card.kind === 'image' }">
                   <template x-if="card.kind === 'image'">
-                    <img class="pairs-card-img" :src="card.image.url" :alt="card.ariaLabel" loading="lazy" />
+                    <div class="pairs-card-img-wrap">
+                      <div class="pairs-card-media">
+                        <img
+                          class="pairs-card-img"
+                          :src="card.images[card.imageIndex]?.url"
+                          :alt="pairsMatchedIds.includes(card.pairId) ? card.ariaLabel : 'Illustration de technique'"
+                          loading="lazy"
+                        />
+                      </div>
+                      <template x-if="card.images.length > 1">
+                        <div class="img-switch-bar img-switch-bar-compact" role="group" aria-label="Changer l’image">
+                          <button
+                            type="button"
+                            class="img-switch-btn"
+                            @click.stop="stepPairsCardImage(card, -1)"
+                            aria-label="Image précédente"
+                          >
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                          </button>
+                          <span class="img-switch-count" x-text="`${card.imageIndex + 1}/${card.images.length}`"></span>
+                          <button
+                            type="button"
+                            class="img-switch-btn"
+                            @click.stop="stepPairsCardImage(card, 1)"
+                            aria-label="Image suivante"
+                          >
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                          </button>
+                        </div>
+                      </template>
+                    </div>
                   </template>
                   <template x-if="card.kind !== 'image'">
                     <span class="pairs-card-text">
@@ -1158,8 +1328,8 @@
                       <strong x-text="card.label"></strong>
                     </span>
                   </template>
-                </span>
-              </button>
+                </div>
+              </div>
             </template>
           </div>
         </div>
@@ -1361,6 +1531,7 @@
           { value: 'image-name', label: 'Image ↔ Nom' },
         ],
         lightbox: null,
+        videoModal: null,
         flashcardStep: 'setup',
         flashcardBelts: [],
         flashcardCumulative: false,
@@ -1373,6 +1544,10 @@
         flashcardFinishedAt: null,
         flashcardShareStatus: '',
         flashcardShareTimer: null,
+        toastVisible: false,
+        toastMessage: '',
+        toastKind: 'mastered',
+        toastTimer: null,
 
         flashcardModeOptions: [
           { value: 'mixed', label: 'Mixte' },
@@ -1486,16 +1661,78 @@
           return this.techniques[id] || { name: id, french_name: '', mechanics: [], videos: {} };
         },
 
+        openVideo(tech) {
+          const video = tech?.videos?.baseline;
+          if (!video?.youtube_id) return;
+          this.videoModal = { name: tech.name, french_name: tech.french_name || '', video };
+          this.$refs.videoDialog?.showModal();
+        },
+
+        parseYoutubeStart(url) {
+          if (!url) return 0;
+          try {
+            const params = new URL(url).searchParams;
+            const raw = params.get('t') || params.get('start');
+            if (!raw) return 0;
+            if (/^\d+$/.test(raw)) return Number(raw);
+            let secs = 0;
+            const h = raw.match(/(\d+)h/i);
+            const m = raw.match(/(\d+)m/i);
+            const s = raw.match(/(\d+)s/i);
+            if (h) secs += Number(h[1]) * 3600;
+            if (m) secs += Number(m[1]) * 60;
+            if (s) secs += Number(s[1]);
+            return secs;
+          } catch {
+            return 0;
+          }
+        },
+
+        youtubeEmbedUrl(video) {
+          if (!video?.youtube_id) return '';
+          const params = new URLSearchParams({
+            autoplay: '1',
+            rel: '0',
+            playsinline: '1',
+          });
+          const start = this.parseYoutubeStart(video.url);
+          if (start > 0) params.set('start', String(start));
+          return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.youtube_id)}?${params.toString()}`;
+        },
+
+        youtubeSearchUrl(techName) {
+          return `https://www.youtube.com/results?search_query=${encodeURIComponent('judo ' + techName + ' kodokan')}`;
+        },
+
         isMastered(id) {
           return Boolean(this.mastered[id]);
         },
 
-        toggleMastered(id) {
+        toggleMastered(id, techName) {
           const next = { ...this.mastered };
-          if (next[id]) delete next[id];
-          else next[id] = true;
+          const willMaster = !next[id];
+          if (willMaster) next[id] = true;
+          else delete next[id];
           this.mastered = next;
           this.saveMastered();
+
+          const label = techName || this.getTech(id)?.name || 'Technique';
+          this.showToast(
+            willMaster
+              ? `${label} marquée comme acquise`
+              : `${label} retirée des techniques acquises`,
+            willMaster ? 'mastered' : 'removed'
+          );
+        },
+
+        showToast(message, kind = 'mastered') {
+          clearTimeout(this.toastTimer);
+          this.toastMessage = message;
+          this.toastKind = kind;
+          this.toastVisible = true;
+          this.toastTimer = setTimeout(() => {
+            this.toastVisible = false;
+          }, 2600);
         },
 
         resetProgress() {
@@ -1956,9 +2193,16 @@
           const cards = [];
           for (const tech of chosen) {
             if (this.pairsMode === 'image-name') {
-              const img = this.pickRandomImage(tech);
+              const images = tech.images || [];
               cards.push(
-                { uid: `${tech.id}-img`, pairId: tech.id, kind: 'image', image: img, ariaLabel: tech.name },
+                {
+                  uid: `${tech.id}-img`,
+                  pairId: tech.id,
+                  kind: 'image',
+                  images,
+                  imageIndex: this.randomImageIndex(images),
+                  ariaLabel: tech.name,
+                },
                 { uid: `${tech.id}-jp`, pairId: tech.id, kind: 'jp', label: tech.name, ariaLabel: tech.name }
               );
             } else {
@@ -2011,6 +2255,12 @@
               this.pairsLocked = false;
             }, 850);
           }
+        },
+
+        stepPairsCardImage(card, delta) {
+          if (!card || !card.images || card.images.length <= 1) return;
+          const total = card.images.length;
+          card.imageIndex = ((card.imageIndex + delta) % total + total) % total;
         },
 
         async sharePairsResult() {
@@ -2099,9 +2349,29 @@
             });
         },
 
-        pickRandomImage(tech) {
-          const imgs = tech.images || [];
-          return imgs[Math.floor(Math.random() * imgs.length)];
+        randomImageIndex(images) {
+          return images.length ? Math.floor(Math.random() * images.length) : 0;
+        },
+
+        stepFlashcardPromptImage(delta) {
+          const card = this.currentFlashcard;
+          if (!card || !card.promptImages || card.promptImages.length <= 1) return;
+          const total = card.promptImages.length;
+          card.promptImageIndex = ((card.promptImageIndex + delta) % total + total) % total;
+        },
+
+        setFlashcardPromptImage(index) {
+          const card = this.currentFlashcard;
+          if (!card || !card.promptImages || card.promptImages.length <= 1) return;
+          const total = card.promptImages.length;
+          card.promptImageIndex = ((index % total) + total) % total;
+        },
+
+        stepFlashcardChoiceImage(choiceIndex, delta) {
+          const choice = this.currentFlashcard?.choices?.[choiceIndex];
+          if (!choice || !choice.images || choice.images.length <= 1) return;
+          const total = choice.images.length;
+          choice.imageIndex = ((choice.imageIndex + delta) % total + total) % total;
         },
 
         startFlashcards(onlyIds = null) {
@@ -2143,20 +2413,26 @@
               if (distractors.length >= 3) break;
             }
 
-            const choices = shuffle([tech, ...distractors]).map((c) => ({
-              id: c.id,
-              name: c.name,
-              french_name: c.french_name || '',
-              image: this.pickRandomImage(c),
-            }));
+            const choices = shuffle([tech, ...distractors]).map((c) => {
+              const cImages = c.images || [];
+              return {
+                id: c.id,
+                name: c.name,
+                french_name: c.french_name || '',
+                images: cImages,
+                imageIndex: this.randomImageIndex(cImages),
+              };
+            });
 
+            const promptImages = tech.images || [];
             return {
               id: tech.id,
               name: tech.name,
               french_name: tech.french_name || '',
               category: tech.category || '',
               promptType,
-              promptImage: this.pickRandomImage(tech),
+              promptImages,
+              promptImageIndex: this.randomImageIndex(promptImages),
               choices,
             };
           });
@@ -2217,6 +2493,13 @@
               e.preventDefault();
               this.selectFlashcardChoice(choice.id);
             }
+          } else if (
+            this.currentFlashcard.promptType === 'image-to-name' &&
+            this.currentFlashcard.promptImages.length > 1 &&
+            (e.key === 'ArrowLeft' || (!this.flashcardSelectedChoice && e.key === 'ArrowRight'))
+          ) {
+            e.preventDefault();
+            this.stepFlashcardPromptImage(e.key === 'ArrowLeft' ? -1 : 1);
           } else if (this.flashcardSelectedChoice && (e.key === 'Enter' || e.key === 'ArrowRight')) {
             e.preventDefault();
             this.nextFlashcard();
