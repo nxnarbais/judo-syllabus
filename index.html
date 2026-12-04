@@ -1474,6 +1474,7 @@
 
   <script>
     const MASTERED_KEY = 'judo:mastered';
+    const BELTS_KEY = 'judo:belts';
 
     const JUDO_GLOSSARY = [
       // Familles et catégories techniques
@@ -1580,6 +1581,19 @@
       }
     }
 
+    function loadSelection() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(BELTS_KEY));
+        if (!parsed || typeof parsed !== 'object') return null;
+        return {
+          track: typeof parsed.track === 'string' ? parsed.track : '',
+          belts: Array.isArray(parsed.belts) ? parsed.belts.filter((id) => typeof id === 'string') : [],
+        };
+      } catch {
+        return null;
+      }
+    }
+
     function judoApp() {
       return {
         loading: true,
@@ -1679,8 +1693,16 @@
             this.meta = data.meta || {};
             this.tracks = data.tracks || {};
             this.techniques = data.techniques || {};
+            const saved = loadSelection();
+            if (saved?.track && this.tracks[saved.track]) {
+              this.selectedTrack = saved.track;
+            }
             if (!this.tracks[this.selectedTrack]) {
               this.selectedTrack = Object.keys(this.tracks)[0] || '';
+            }
+            if (saved) {
+              const validBeltIds = new Set(this.currentBelts.map((b) => b.id));
+              this.selectedBelts = saved.belts.filter((id) => validBeltIds.has(id));
             }
             this.applyHash();
             window.addEventListener('hashchange', () => this.applyHash());
@@ -1714,6 +1736,7 @@
         setTrack(trackKey) {
           this.selectedTrack = trackKey;
           this.selectedBelts = [];
+          this.saveSelection();
           history.replaceState(null, '', `#${trackKey}`);
         },
 
@@ -1733,6 +1756,7 @@
           } else {
             this.selectedBelts = [...this.selectedBelts, beltId];
           }
+          this.saveSelection();
           this.updateHash();
         },
 
@@ -1844,6 +1868,17 @@
             localStorage.setItem(MASTERED_KEY, JSON.stringify(this.mastered));
           } catch {
             // Storage unavailable (private mode): progress lives for this session only.
+          }
+        },
+
+        saveSelection() {
+          try {
+            localStorage.setItem(BELTS_KEY, JSON.stringify({
+              track: this.selectedTrack,
+              belts: this.selectedBelts,
+            }));
+          } catch {
+            // Storage unavailable (private mode): selection lives for this session only.
           }
         },
 
