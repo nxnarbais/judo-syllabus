@@ -1,0 +1,22 @@
+syllabus.json
+  s_84bb5813dc1d6d::t_909871c85bef33 835,888,1018,1279,1472,1954,1965,2016,2226-2233,2489-2490,2686,2735,2834,3074,3141,3356,3613,3710
+scripts/discover_images.py
+  s_84bb5813dc1d6d::t_6a7147b18bd48c 38,141-144,146-148,161-163
+  s_84bb5813dc1d6d::t_49c5b00c759864 182-184
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d11299d270a203c02a4deb41ab5e2708cb44ddc7",
+  "prompts": {},
+  "sessions": {
+    "s_84bb5813dc1d6d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "66d3f94c-10cc-497a-8423-82eb9d9c3ac7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Nicolas Narbais <nicolas.narbais@gmail.com>"
+    }
+  }
+}
