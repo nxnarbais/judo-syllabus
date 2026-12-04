@@ -1720,7 +1720,7 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   width: min(760px, calc(100dvw - 1.5rem));
-  max-height: min(90dvh, 840px);
+  max-height: min(94dvh, 840px);
   margin: auto;
   padding: 0;
   border: 1px solid var(--border-strong);
@@ -1730,9 +1730,13 @@ dialog::backdrop {
   box-shadow: 0 20px 50px rgba(36, 34, 30, 0.22);
 }
 
+.flashcards-dialog .glossary-header {
+  padding: 0.75rem 1.15rem 0.65rem;
+}
+
 .fc-body {
   overflow-y: auto;
-  padding: 1.15rem 1.25rem 1.25rem;
+  padding: 0.75rem 1.15rem 0.9rem;
 }
 
 .fc-setup {
@@ -1810,13 +1814,13 @@ dialog::backdrop {
 }
 
 .fc-primary-btn {
-  min-height: 44px;
-  padding: 0.55rem 1.25rem;
+  min-height: 40px;
+  padding: 0.45rem 1.15rem;
   border: none;
   border-radius: 11px;
   background: var(--indigo);
   color: #fff;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.15s, transform 0.1s;
@@ -1835,14 +1839,19 @@ dialog::backdrop {
 .fc-play {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.55rem;
+}
+
+.fc-play > .progress-bar,
+.fc-play > .fc-progress-bar {
+  margin-top: -0.2rem;
 }
 
 .fc-progress-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -1861,30 +1870,30 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.25rem;
 }
 
 .fc-prompt-stage {
   position: relative;
   width: 100%;
-  min-height: 180px;
+  min-height: 145px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 0.5rem;
+  padding: 0.4rem;
   overflow: hidden;
 }
 
 .fc-prompt-stage.has-nav {
-  padding: 0.5rem 2.75rem;
+  padding: 0.4rem 2.6rem;
 }
 
 .fc-prompt-img {
   max-width: 100%;
-  max-height: 230px;
+  max-height: clamp(140px, 28dvh, 215px);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -1924,7 +1933,7 @@ dialog::backdrop {
 .fc-prompt-name-wrap {
   width: 100%;
   text-align: center;
-  padding: 1.25rem 1rem;
+  padding: 0.65rem 0.9rem;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -1932,40 +1941,41 @@ dialog::backdrop {
 
 .fc-prompt-kicker {
   display: inline-block;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--indigo);
   background: var(--indigo-soft);
-  padding: 0.18rem 0.55rem;
+  padding: 0.14rem 0.5rem;
   border-radius: 999px;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.25rem;
 }
 
 .fc-prompt-name {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.7rem);
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.55rem);
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .fc-prompt-hint {
-  margin: 0.35rem 0 0;
-  font-size: 0.84rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
   color: var(--text-muted);
 }
 
 .fc-choices-text {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
+  gap: 0.5rem;
 }
 
 .fc-choices-images {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 0.55rem;
 }
 
 .fc-choice {
@@ -1974,13 +1984,13 @@ dialog::backdrop {
   border-radius: 12px;
   background: var(--surface);
   color: var(--text);
-  padding: 0.75rem 0.85rem;
+  padding: 0.58rem 0.75rem;
   text-align: left;
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s, opacity 0.15s;
 }
 
-.fc-choice:hover:not(:disabled) {
+button.fc-choice:hover:not(:disabled) {
   border-color: var(--indigo);
   background: var(--indigo-soft);
 }
@@ -2061,11 +2071,6 @@ dialog::backdrop {
   cursor: default;
 }
 
-.fc-choice-img-card:hover {
-  border-color: var(--border-strong);
-  background: #fff;
-}
-
 .fc-choice-img-card:not(.answered):hover {
   border-color: var(--indigo);
 }
@@ -2084,11 +2089,11 @@ dialog::backdrop {
   position: relative;
   flex: 1 1 auto;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: clamp(104px, 19dvh, 160px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem;
+  padding: 0.35rem;
   border: none;
   background: transparent;
   cursor: pointer;
@@ -2130,7 +2135,7 @@ dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem;
-  padding: 0.2rem 0.35rem;
+  padding: 0.16rem 0.3rem;
   border-top: 1px solid var(--border);
   background: var(--surface-muted);
   flex-shrink: 0;
@@ -2211,8 +2216,8 @@ dialog::backdrop {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding-top: 0.25rem;
+  gap: 0.55rem;
+  padding-top: 0.1rem;
 }
 
 .fc-feedback-info {
@@ -2609,16 +2614,29 @@ dialog::backdrop {
 @media (max-width: 640px) {
   .flashcards-dialog[open] {
     width: calc(100dvw - 1rem);
-    max-height: 92dvh;
+    max-height: 94dvh;
     border-radius: 14px;
   }
 
+  .flashcards-dialog .glossary-header {
+    padding: 0.65rem 0.9rem 0.55rem;
+  }
+
   .fc-body {
-    padding: 1rem;
+    padding: 0.65rem 0.9rem 0.75rem;
   }
 
   .fc-choices-text {
     grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  button.fc-choice {
+    padding: 0.5rem 0.7rem;
+  }
+
+  .fc-choice-img-select {
+    height: clamp(100px, 19dvh, 145px);
   }
 
   .fc-mode-seg {
@@ -2631,15 +2649,46 @@ dialog::backdrop {
   }
 
   .fc-prompt-stage {
-    min-height: 150px;
+    min-height: 125px;
   }
 
   .fc-prompt-img {
-    max-height: 185px;
+    max-height: clamp(120px, 24dvh, 175px);
   }
 
-  .fc-setup-footer .fc-primary-btn,
-  .fc-feedback .fc-primary-btn {
+  .fc-setup-footer .fc-primary-btn {
     width: 100%;
+  }
+
+  .fc-feedback {
+    flex-wrap: nowrap;
+  }
+
+  .fc-feedback-info {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.82rem;
+  }
+
+  .fc-feedback .fc-primary-btn {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-height: 700px) {
+  .fc-prompt-name-wrap {
+    padding: 0.45rem 0.75rem;
+  }
+
+  .fc-prompt-stage {
+    min-height: 110px;
+  }
+
+  .fc-prompt-img {
+    max-height: clamp(96px, 20dvh, 145px);
+  }
+
+  .fc-choice-img-select {
+    height: clamp(88px, 17dvh, 130px);
   }
 }
