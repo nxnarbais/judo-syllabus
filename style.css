@@ -951,6 +951,69 @@ svg {
   flex-shrink: 0;
 }
 
+/* Games dropdown menu */
+.games-menu {
+  position: relative;
+}
+
+.games-caret {
+  width: 14px !important;
+  height: 14px !important;
+  opacity: 0.7;
+  transition: transform 0.15s ease;
+}
+
+.games-menu-trigger[aria-expanded="true"] .games-caret {
+  transform: rotate(180deg);
+}
+
+.games-dropdown {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 40;
+  min-width: 240px;
+  padding: 0.35rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  background: var(--surface);
+  box-shadow: 0 14px 34px rgba(36, 34, 30, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.games-dropdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.games-dropdown-item:hover {
+  background: var(--indigo-soft);
+}
+
+.games-dropdown-item strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.games-dropdown-item span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -997,6 +1060,35 @@ dialog::backdrop {
   margin: 0.15rem 0 0;
   font-size: 0.82rem;
   color: var(--text-muted);
+}
+
+.glossary-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.glossary-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--indigo);
+  border-radius: 10px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.glossary-mode-btn:hover {
+  background: var(--indigo);
+  color: #fff;
 }
 
 .glossary-close {
@@ -1902,6 +1994,244 @@ dialog::backdrop {
   margin: 0.2rem 0 0;
   font-size: 0.9rem;
   color: var(--text-muted);
+}
+
+.fc-summary-stats {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.fc-summary-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.fc-summary-stat-value {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.fc-summary-stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fc-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Root decoder inside glossary dialog */
+.decoder-body {
+  padding-top: 1.15rem;
+  padding-bottom: 1.25rem;
+}
+
+.decoder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.decoder-chips-clues {
+  margin-top: 0.65rem;
+}
+
+.decoder-chip {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.decoder-chip.matched {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}
+
+.decoder-chips-clues .decoder-chip {
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.decoder-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.decoder-breakdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.decoder-breakdown-pill strong {
+  color: var(--text) !important;
+}
+
+/* Matching pairs memory grid */
+.pairs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.pairs-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  background: var(--bg);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, transform 0.12s ease, background-color 0.15s ease;
+}
+
+.pairs-card:hover:not(:disabled) {
+  border-color: var(--indigo);
+  transform: translateY(-1px);
+}
+
+.pairs-card:disabled {
+  cursor: default;
+}
+
+.pairs-card-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  user-select: none;
+}
+
+.pairs-card-back-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.pairs-card-back-kind {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.pairs-card-back-kind.image {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+  color: var(--indigo);
+}
+
+.pairs-card-front {
+  display: none;
+  width: 100%;
+  height: 100%;
+  padding: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.pairs-card.flipped .pairs-card-back {
+  display: none;
+}
+
+.pairs-card.flipped .pairs-card-front {
+  display: flex;
+}
+
+.pairs-card.flipped {
+  border-color: var(--indigo);
+  background: #fff;
+}
+
+.pairs-card.matched {
+  border-color: var(--success-text);
+  background: var(--success-soft);
+}
+
+.pairs-card.matched .pairs-card-front {
+  background: var(--success-soft);
+}
+
+.pairs-card-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.pairs-card-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  text-align: center;
+  word-break: break-word;
+}
+
+.pairs-card-kind {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+}
+
+.pairs-card-text strong {
+  font-family: var(--serif);
+  font-size: 0.84rem;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+@media (max-width: 520px) {
+  .pairs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .pairs-card-text strong {
+    font-size: 0.76rem;
+  }
 }
 
 .fc-missed-list {

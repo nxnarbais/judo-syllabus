@@ -24,14 +24,58 @@
       </div>
 
       <div class="header-side" x-show="!loading && !error" x-cloak>
-        <button
-          type="button"
-          class="glossary-btn"
-          @click="openFlashcards()"
+        <div
+          class="games-menu"
+          @click.outside="gamesMenuOpen = false"
+          @keydown.escape.window="gamesMenuOpen = false"
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>
-          <span>Flashcards</span>
-        </button>
+          <button
+            type="button"
+            class="glossary-btn games-menu-trigger"
+            :aria-expanded="gamesMenuOpen"
+            aria-haspopup="menu"
+            @click="gamesMenuOpen = !gamesMenuOpen"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="14" height="14" rx="2"/>
+              <path d="M7 3h12a2 2 0 0 1 2 2v12"/>
+            </svg>
+            <span>Jeux</span>
+            <svg class="games-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          <div class="games-dropdown" role="menu" x-show="gamesMenuOpen" x-transition.opacity x-cloak>
+            <button
+              type="button"
+              class="games-dropdown-item"
+              role="menuitem"
+              @click="gamesMenuOpen = false; openFlashcards()"
+            >
+              <strong>Flashcards</strong>
+              <span>Image ↔ Nom par ceinture</span>
+            </button>
+            <button
+              type="button"
+              class="games-dropdown-item"
+              role="menuitem"
+              @click="gamesMenuOpen = false; openPairs()"
+            >
+              <strong>Paires (Memory)</strong>
+              <span>Associer les cartes deux par deux</span>
+            </button>
+            <button
+              type="button"
+              class="games-dropdown-item"
+              role="menuitem"
+              @click="gamesMenuOpen = false; openRootDecoder()"
+            >
+              <strong>Décodeur de racines</strong>
+              <span>Traduire les racines japonaises</span>
+            </button>
+          </div>
+        </div>
 
         <button
           type="button"
@@ -416,19 +460,46 @@
     closedby="any"
     aria-labelledby="glossary-title"
     x-ref="glossaryDialog"
-    @close="glossarySearch = ''; glossaryKind = 'all'"
+    @close="glossarySearch = ''; glossaryKind = 'all'; glossaryMode = 'browse'; decoderShareStatus = ''"
+    @keydown.window="handleDecoderKey($event)"
   >
     <div class="glossary-header">
       <div>
-        <h2 id="glossary-title" class="glossary-title">Lexique japonais → français</h2>
-        <p class="glossary-subtitle" x-text="`${filteredGlossary.length} terme${filteredGlossary.length > 1 ? 's' : ''} affiché${filteredGlossary.length > 1 ? 's' : ''}`"></p>
+        <h2 id="glossary-title" class="glossary-title" x-text="glossaryMode === 'browse' ? 'Lexique japonais → français' : 'Décodeur de racines'"></h2>
+        <p
+          class="glossary-subtitle"
+          x-text="glossaryMode === 'browse'
+            ? `${filteredGlossary.length} terme${filteredGlossary.length > 1 ? 's' : ''} affiché${filteredGlossary.length > 1 ? 's' : ''}`
+            : (decoderStep === 'play' ? 'Retrouvez le sens des racines japonaises' : 'Bilan du décodeur')"
+        ></p>
       </div>
-      <button type="button" class="glossary-close" @click="$refs.glossaryDialog.close()" aria-label="Fermer le lexique">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
+      <div class="glossary-header-actions">
+        <button
+          type="button"
+          class="glossary-mode-btn"
+          x-show="glossaryMode === 'browse'"
+          @click="startRootDecoder()"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+          <span>Décodeur de racines</span>
+        </button>
+        <button
+          type="button"
+          class="glossary-mode-btn"
+          x-show="glossaryMode === 'decoder'"
+          @click="glossaryMode = 'browse'"
+        >
+          <span>← Lexique</span>
+        </button>
+        <button type="button" class="glossary-close" @click="$refs.glossaryDialog.close()" aria-label="Fermer le lexique">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
     </div>
 
-    <div class="glossary-controls">
+    <div class="glossary-controls" x-show="glossaryMode === 'browse'">
       <div class="search-wrap">
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input
@@ -458,7 +529,7 @@
       </div>
     </div>
 
-    <div class="glossary-body">
+    <div class="glossary-body" x-show="glossaryMode === 'browse'">
       <p x-show="filteredGlossary.length === 0" class="glossary-empty">Aucun terme ne correspond à cette recherche.</p>
       <dl class="glossary-list" x-show="filteredGlossary.length > 0">
         <template x-for="entry in filteredGlossary" :key="`${entry.kind}-${entry.jp}`">
@@ -471,6 +542,152 @@
           </div>
         </template>
       </dl>
+    </div>
+
+    <div class="glossary-body decoder-body" x-show="glossaryMode === 'decoder'">
+      <template x-if="decoderStep === 'play' && currentDecoderCard">
+        <div class="fc-play">
+          <div class="fc-progress-row">
+            <span class="fc-counter" x-text="`Question ${decoderIndex + 1} / ${decoderDeck.length}`"></span>
+            <span class="fc-score" x-text="`Score : ${decoderScore} / ${decoderAnswers.length}`"></span>
+          </div>
+          <div class="fc-progress-bar" aria-hidden="true">
+            <span :style="`width: ${Math.round(((decoderIndex + (decoderSelectedChoice ? 1 : 0)) / decoderDeck.length) * 100)}%`"></span>
+          </div>
+
+          <div class="fc-prompt-name-wrap">
+            <span
+              class="fc-prompt-kicker"
+              x-text="currentDecoderCard.promptType === 'jp-to-fr'
+                ? 'Que signifie cette combinaison de racines ?'
+                : 'Quelle technique correspond à ces racines ?'"
+            ></span>
+
+            <template x-if="currentDecoderCard.promptType === 'jp-to-fr'">
+              <div class="decoder-chips" aria-label="Racines de la technique">
+                <template x-for="(tok, idx) in currentDecoderCard.tokens" :key="`tok-${idx}`">
+                  <span class="decoder-chip" :class="{ matched: Boolean(tok.meaning) }" x-text="tok.label"></span>
+                </template>
+              </div>
+            </template>
+
+            <template x-if="currentDecoderCard.promptType === 'fr-to-jp'">
+              <div>
+                <h3 class="fc-prompt-name" x-text="currentDecoderCard.french_name"></h3>
+                <div class="decoder-chips decoder-chips-clues">
+                  <template x-for="(r, idx) in currentDecoderCard.roots" :key="`clue-${idx}`">
+                    <span class="decoder-chip matched" x-text="r.meaning"></span>
+                  </template>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div class="fc-choices fc-choices-text">
+            <template x-for="(choice, cIdx) in currentDecoderCard.choices" :key="choice.id">
+              <button
+                type="button"
+                class="fc-choice fc-choice-text"
+                :class="{
+                  'correct': decoderSelectedChoice && choice.id === currentDecoderCard.id,
+                  'wrong': decoderSelectedChoice === choice.id && choice.id !== currentDecoderCard.id,
+                  'dimmed': decoderSelectedChoice && choice.id !== currentDecoderCard.id && decoderSelectedChoice !== choice.id
+                }"
+                :disabled="Boolean(decoderSelectedChoice)"
+                @click="selectDecoderChoice(choice.id)"
+              >
+                <span class="fc-choice-num" x-text="cIdx + 1"></span>
+                <span class="fc-choice-label">
+                  <strong x-text="currentDecoderCard.promptType === 'jp-to-fr' ? choice.french_name : choice.name"></strong>
+                  <small
+                    x-show="decoderSelectedChoice"
+                    x-text="currentDecoderCard.promptType === 'jp-to-fr' ? choice.name : choice.french_name"
+                  ></small>
+                </span>
+              </button>
+            </template>
+          </div>
+
+          <div class="fc-feedback" x-show="decoderSelectedChoice" x-transition.opacity>
+            <div class="fc-feedback-info" :class="decoderSelectedChoice === currentDecoderCard.id ? 'ok' : 'ko'">
+              <strong x-text="decoderSelectedChoice === currentDecoderCard.id ? 'Bonne réponse !' : `Réponse : ${currentDecoderCard.name} — ${currentDecoderCard.french_name}`"></strong>
+              <div class="decoder-breakdown">
+                <template x-for="(r, idx) in currentDecoderCard.roots" :key="`bd-${idx}`">
+                  <span class="decoder-breakdown-pill">
+                    <strong x-text="r.label"></strong>
+                    <span>=</span>
+                    <span x-text="r.meaning"></span>
+                  </span>
+                </template>
+              </div>
+            </div>
+            <button type="button" class="fc-primary-btn" @click="nextDecoderCard()">
+              <span x-text="decoderIndex + 1 < decoderDeck.length ? 'Suivant →' : 'Voir le bilan'"></span>
+            </button>
+          </div>
+        </div>
+      </template>
+
+      <template x-if="decoderStep === 'summary'">
+        <div class="fc-summary">
+          <div class="fc-summary-hero">
+            <div class="fc-summary-score" x-text="`${decoderScore} / ${decoderDeck.length}`"></div>
+            <p class="fc-summary-pct" x-text="`${decoderPct}% de réussite`"></p>
+            <div class="fc-summary-stats">
+              <div class="fc-summary-stat">
+                <span class="fc-summary-stat-value" x-text="decoderCategoryCount"></span>
+                <span class="fc-summary-stat-label" x-text="`catégorie${decoderCategoryCount > 1 ? 's' : ''} testée${decoderCategoryCount > 1 ? 's' : ''}`"></span>
+              </div>
+              <div class="fc-summary-stat">
+                <span class="fc-summary-stat-value" x-text="decoderDurationFormatted"></span>
+                <span class="fc-summary-stat-label">temps total</span>
+              </div>
+            </div>
+          </div>
+
+          <template x-if="decoderMissed.length > 0">
+            <div class="fc-missed-section">
+              <p class="section-label" x-text="`À revoir (${decoderMissed.length})`"></p>
+              <ul class="fc-missed-list">
+                <template x-for="m in decoderMissed" :key="`dec-missed-${m.id}`">
+                  <li class="fc-missed-item">
+                    <div class="fc-missed-meta">
+                      <strong x-text="`${m.name} — ${m.french_name}`"></strong>
+                      <span x-text="m.breakdown"></span>
+                    </div>
+                  </li>
+                </template>
+              </ul>
+            </div>
+          </template>
+
+          <template x-if="decoderMissed.length === 0">
+            <p class="fc-perfect">Sans faute ! Vous décodez parfaitement les racines japonaises.</p>
+          </template>
+
+          <div class="fc-summary-actions">
+            <button type="button" class="btn-secondary fc-share-btn" @click="shareDecoderResult()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              <span x-text="decoderShareStatus || 'Partager'"></span>
+            </button>
+            <button
+              type="button"
+              class="fc-primary-btn"
+              x-show="decoderMissed.length > 0"
+              @click="startRootDecoder(decoderMissed.map((m) => m.id))"
+              x-text="`Revoir les erreurs (${decoderMissed.length})`"
+            ></button>
+            <button type="button" class="btn-secondary" @click="startRootDecoder()">Nouvelle série</button>
+            <button type="button" class="btn-secondary" @click="glossaryMode = 'browse'">Retour au lexique</button>
+          </div>
+        </div>
+      </template>
     </div>
   </dialog>
 
@@ -721,7 +938,17 @@
         <div class="fc-summary">
           <div class="fc-summary-hero">
             <div class="fc-summary-score" x-text="`${flashcardScore} / ${flashcardDeck.length}`"></div>
-            <p class="fc-summary-pct" x-text="`${flashcardDeck.length ? Math.round((100 * flashcardScore) / flashcardDeck.length) : 0}% de réussite`"></p>
+            <p class="fc-summary-pct" x-text="`${flashcardPct}% de réussite`"></p>
+            <div class="fc-summary-stats">
+              <div class="fc-summary-stat" :title="flashcardCategories.join(', ')">
+                <span class="fc-summary-stat-value" x-text="flashcardCategoryCount"></span>
+                <span class="fc-summary-stat-label" x-text="`catégorie${flashcardCategoryCount > 1 ? 's' : ''} testée${flashcardCategoryCount > 1 ? 's' : ''}`"></span>
+              </div>
+              <div class="fc-summary-stat">
+                <span class="fc-summary-stat-value" x-text="flashcardDurationFormatted"></span>
+                <span class="fc-summary-stat-label">temps total</span>
+              </div>
+            </div>
           </div>
 
           <template x-if="flashcardMissed.length > 0">
@@ -748,6 +975,20 @@
           <div class="fc-summary-actions">
             <button
               type="button"
+              class="btn-secondary fc-share-btn"
+              @click="shareFlashcardResult()"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              <span x-text="flashcardShareStatus || 'Partager'"></span>
+            </button>
+            <button
+              type="button"
               class="fc-primary-btn"
               x-show="flashcardMissed.length > 0"
               @click="startFlashcards(flashcardMissed.map((m) => m.id))"
@@ -755,6 +996,208 @@
             ></button>
             <button type="button" class="btn-secondary" @click="startFlashcards()">Recommencer</button>
             <button type="button" class="btn-secondary" @click="flashcardStep = 'setup'">Changer de ceinture</button>
+          </div>
+        </div>
+      </template>
+    </div>
+  </dialog>
+
+  <dialog
+    id="pairs-dialog"
+    class="flashcards-dialog"
+    closedby="any"
+    aria-labelledby="pairs-title"
+    x-ref="pairsDialog"
+    @close="closePairs()"
+  >
+    <div class="glossary-header">
+      <div>
+        <h2 id="pairs-title" class="glossary-title">Paires (Memory)</h2>
+        <p class="glossary-subtitle" x-text="pairsHeaderSubtitle"></p>
+      </div>
+      <button type="button" class="glossary-close" @click="$refs.pairsDialog.close()" aria-label="Fermer le jeu de paires">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="fc-body">
+      <!-- Step 1: Setup -->
+      <template x-if="pairsStep === 'setup'">
+        <div class="fc-setup">
+          <div class="fc-section">
+            <div class="fc-section-head">
+              <span class="filter-label">1. Ceintures à réviser</span>
+              <button
+                type="button"
+                class="link-btn"
+                @click="pairsBelts = []"
+                x-show="pairsBelts.length > 0"
+              >
+                Tout sélectionner
+              </button>
+            </div>
+            <div class="fc-belt-grid" role="group" aria-label="Ceintures pour les paires">
+              <button
+                type="button"
+                class="fc-belt-chip"
+                :class="{ active: pairsBelts.length === 0 }"
+                :aria-pressed="pairsBelts.length === 0"
+                @click="pairsBelts = []"
+              >
+                <span class="fc-belt-name">Toutes</span>
+                <span class="belt-tab-count" x-text="`${pairsCountForBelts([])} tech.`"></span>
+              </button>
+              <template x-for="belt in currentBelts" :key="`pairs-${belt.id}`">
+                <button
+                  type="button"
+                  class="fc-belt-chip"
+                  :style="`--belt-color: ${belt.color}`"
+                  :class="{ active: pairsBelts.includes(belt.id) }"
+                  :aria-pressed="pairsBelts.includes(belt.id)"
+                  @click="togglePairsBelt(belt.id)"
+                >
+                  <span class="belt-swatch" aria-hidden="true"></span>
+                  <span class="fc-belt-name" x-text="belt.short_name"></span>
+                  <span class="belt-tab-count" x-text="pairsCountForBelts([belt.id])"></span>
+                </button>
+              </template>
+            </div>
+            <label class="toggle fc-cumulative-toggle" x-show="pairsBelts.length > 0">
+              <input type="checkbox" x-model="pairsCumulative" />
+              <span>Inclure les ceintures précédentes</span>
+            </label>
+          </div>
+
+          <div class="fc-section">
+            <span class="filter-label" id="pairs-mode-lbl">2. Type de paires</span>
+            <div class="segmented fc-mode-seg" role="group" aria-labelledby="pairs-mode-lbl">
+              <template x-for="m in pairsModeOptions" :key="m.value">
+                <button
+                  type="button"
+                  class="seg-btn"
+                  :class="{ active: pairsMode === m.value }"
+                  :aria-pressed="pairsMode === m.value"
+                  @click="pairsMode = m.value"
+                  x-text="m.label"
+                ></button>
+              </template>
+            </div>
+          </div>
+
+          <div class="fc-section">
+            <span class="filter-label" id="pairs-size-lbl">3. Taille de la grille</span>
+            <div class="segmented fc-mode-seg" role="group" aria-labelledby="pairs-size-lbl">
+              <button
+                type="button"
+                class="seg-btn"
+                :class="{ active: pairsSize === 6 }"
+                :aria-pressed="pairsSize === 6"
+                @click="pairsSize = 6"
+              >6 paires (12 cartes)</button>
+              <button
+                type="button"
+                class="seg-btn"
+                :class="{ active: pairsSize === 8 }"
+                :aria-pressed="pairsSize === 8"
+                @click="pairsSize = 8"
+              >8 paires (16 cartes)</button>
+            </div>
+          </div>
+
+          <div class="fc-setup-footer">
+            <button
+              type="button"
+              class="fc-primary-btn"
+              :disabled="pairsAvailableTechs.length < 2"
+              @click="startPairs()"
+              x-text="pairsAvailableTechs.length < 2 ? 'Pas assez de techniques' : `Commencer (${Math.min(pairsSize, pairsAvailableTechs.length)} paires)`"
+            ></button>
+          </div>
+        </div>
+      </template>
+
+      <!-- Step 2: Play -->
+      <template x-if="pairsStep === 'play'">
+        <div class="fc-play">
+          <div class="fc-progress-row">
+            <span class="fc-counter" x-text="`Paires : ${pairsMatchedIds.length} / ${pairsTotalCount}`"></span>
+            <span class="fc-score" x-text="`Essais : ${pairsMoves}`"></span>
+          </div>
+          <div class="fc-progress-bar" aria-hidden="true">
+            <span :style="`width: ${pairsTotalCount ? Math.round((pairsMatchedIds.length / pairsTotalCount) * 100) : 0}%`"></span>
+          </div>
+
+          <div class="pairs-grid" role="grid" aria-label="Grille de cartes mémoire">
+            <template x-for="card in pairsCards" :key="card.uid">
+              <button
+                type="button"
+                class="pairs-card"
+                :class="{
+                  flipped: pairsFlippedUids.includes(card.uid) || pairsMatchedIds.includes(card.pairId),
+                  matched: pairsMatchedIds.includes(card.pairId)
+                }"
+                :disabled="pairsLocked || pairsFlippedUids.includes(card.uid) || pairsMatchedIds.includes(card.pairId)"
+                @click="flipPairsCard(card)"
+                :aria-label="(pairsFlippedUids.includes(card.uid) || pairsMatchedIds.includes(card.pairId)) ? card.ariaLabel : `Carte face cachée (${card.kind === 'image' ? 'Image' : (pairsMode === 'image-name' ? 'Nom' : (card.kind === 'jp' ? 'Japonais' : 'Français'))})`"
+              >
+                <span class="pairs-card-back" aria-hidden="true">
+                  <span class="pairs-card-back-icon">🥋</span>
+                  <span
+                    class="pairs-card-back-kind"
+                    :class="card.kind"
+                    x-text="card.kind === 'image' ? 'Image' : (pairsMode === 'image-name' ? 'Nom' : (card.kind === 'jp' ? 'Japonais' : 'Français'))"
+                  ></span>
+                </span>
+                <span class="pairs-card-front">
+                  <template x-if="card.kind === 'image'">
+                    <img class="pairs-card-img" :src="card.image.url" :alt="card.ariaLabel" loading="lazy" />
+                  </template>
+                  <template x-if="card.kind !== 'image'">
+                    <span class="pairs-card-text">
+                      <span class="pairs-card-kind" x-text="card.kind === 'jp' ? 'JP' : 'FR'"></span>
+                      <strong x-text="card.label"></strong>
+                    </span>
+                  </template>
+                </span>
+              </button>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      <!-- Step 3: Summary -->
+      <template x-if="pairsStep === 'summary'">
+        <div class="fc-summary">
+          <div class="fc-summary-hero">
+            <div class="fc-summary-score" x-text="`${pairsTotalCount} / ${pairsTotalCount}`"></div>
+            <p class="fc-summary-pct" x-text="`Terminé en ${pairsMoves} essais (${pairsAccuracy}% de précision)`"></p>
+            <div class="fc-summary-stats">
+              <div class="fc-summary-stat">
+                <span class="fc-summary-stat-value" x-text="pairsCategoryCount"></span>
+                <span class="fc-summary-stat-label" x-text="`catégorie${pairsCategoryCount > 1 ? 's' : ''} testée${pairsCategoryCount > 1 ? 's' : ''}`"></span>
+              </div>
+              <div class="fc-summary-stat">
+                <span class="fc-summary-stat-value" x-text="pairsDurationFormatted"></span>
+                <span class="fc-summary-stat-label">temps total</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="fc-perfect">Bravo ! Toutes les paires ont été associées.</p>
+
+          <div class="fc-summary-actions">
+            <button type="button" class="btn-secondary fc-share-btn" @click="sharePairsResult()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              <span x-text="pairsShareStatus || 'Partager'"></span>
+            </button>
+            <button type="button" class="fc-primary-btn" @click="startPairs()">Rejouer</button>
+            <button type="button" class="btn-secondary" @click="pairsStep = 'setup'">Changer les options</button>
           </div>
         </div>
       </template>
@@ -883,8 +1326,40 @@
         cumulative: false,
         search: '',
         mastered: loadMastered(),
+        gamesMenuOpen: false,
         glossarySearch: '',
         glossaryKind: 'all',
+        glossaryMode: 'browse',
+        decoderStep: 'play',
+        decoderDeck: [],
+        decoderIndex: 0,
+        decoderSelectedChoice: null,
+        decoderAnswers: [],
+        decoderStartedAt: null,
+        decoderFinishedAt: null,
+        decoderShareStatus: '',
+        decoderShareTimer: null,
+        pairsStep: 'setup',
+        pairsBelts: [],
+        pairsCumulative: false,
+        pairsMode: 'jp-fr',
+        pairsSize: 6,
+        pairsCards: [],
+        pairsTotalCount: 0,
+        pairsFlippedUids: [],
+        pairsMatchedIds: [],
+        pairsCategories: [],
+        pairsMoves: 0,
+        pairsLocked: false,
+        pairsLockTimer: null,
+        pairsStartedAt: null,
+        pairsFinishedAt: null,
+        pairsShareStatus: '',
+        pairsShareTimer: null,
+        pairsModeOptions: [
+          { value: 'jp-fr', label: 'Japonais ↔ Français' },
+          { value: 'image-name', label: 'Image ↔ Nom' },
+        ],
         lightbox: null,
         flashcardStep: 'setup',
         flashcardBelts: [],
@@ -894,6 +1369,10 @@
         flashcardIndex: 0,
         flashcardSelectedChoice: null,
         flashcardAnswers: [],
+        flashcardStartedAt: null,
+        flashcardFinishedAt: null,
+        flashcardShareStatus: '',
+        flashcardShareTimer: null,
 
         flashcardModeOptions: [
           { value: 'mixed', label: 'Mixte' },
@@ -1098,7 +1577,196 @@
         },
 
         openGlossary() {
+          this.glossaryMode = 'browse';
           this.$refs.glossaryDialog?.showModal();
+        },
+
+        openRootDecoder() {
+          this.$refs.glossaryDialog?.showModal();
+          this.startRootDecoder();
+        },
+
+        get rootMap() {
+          const map = {};
+          for (const entry of JUDO_GLOSSARY) {
+            if (entry.kind !== 'racine') continue;
+            const meaning = entry.fr.split(' (')[0].trim();
+            for (const variant of entry.jp.split('/')) {
+              const key = variant.replace(/-/g, '').trim().toLowerCase();
+              if (key) map[key] = meaning;
+            }
+          }
+          return map;
+        },
+
+        parseTechRoots(tech) {
+          const map = this.rootMap;
+          const parts = String(tech.name || '').split(/[\s-]+/).filter(Boolean);
+          const tokens = parts.map((part) => {
+            const meaning = map[part.toLowerCase()] || null;
+            return { label: part, meaning };
+          });
+          const roots = tokens.filter((t) => Boolean(t.meaning));
+          return { tokens, roots };
+        },
+
+        get decoderPool() {
+          return Object.entries(this.techniques)
+            .map(([id, t]) => {
+              const parsed = this.parseTechRoots(t);
+              return { id, ...t, ...parsed };
+            })
+            .filter((t) => t.french_name && t.roots.length >= 2);
+        },
+
+        get currentDecoderCard() {
+          return this.decoderDeck[this.decoderIndex] || null;
+        },
+
+        get decoderScore() {
+          return this.decoderAnswers.filter((a) => a.correct).length;
+        },
+
+        get decoderPct() {
+          return this.decoderDeck.length
+            ? Math.round((100 * this.decoderScore) / this.decoderDeck.length)
+            : 0;
+        },
+
+        get decoderCategoryCount() {
+          return new Set(this.decoderDeck.map((c) => c.category).filter(Boolean)).size;
+        },
+
+        get decoderDurationFormatted() {
+          if (!this.decoderStartedAt) return '0s';
+          const end = this.decoderFinishedAt || Date.now();
+          const totalSec = Math.max(0, Math.round((end - this.decoderStartedAt) / 1000));
+          const mins = Math.floor(totalSec / 60);
+          const secs = totalSec % 60;
+          return mins === 0 ? `${secs}s` : `${mins}m ${String(secs).padStart(2, '0')}s`;
+        },
+
+        get decoderMissed() {
+          return this.decoderAnswers
+            .filter((a) => !a.correct)
+            .map((a) => {
+              const card = this.decoderDeck.find((c) => c.id === a.id);
+              return {
+                id: a.id,
+                name: card?.name || '',
+                french_name: card?.french_name || '',
+                breakdown: (card?.roots || []).map((r) => `${r.label} = ${r.meaning}`).join(' · '),
+              };
+            });
+        },
+
+        startRootDecoder(onlyIds = null) {
+          const pool = this.decoderPool;
+          if (pool.length < 4) return;
+          const targets = onlyIds
+            ? pool.filter((t) => onlyIds.includes(t.id))
+            : shuffle(pool).slice(0, 10);
+          if (targets.length === 0) return;
+
+          this.decoderDeck = shuffle(targets).map((tech) => {
+            const promptType = Math.random() < 0.5 ? 'jp-to-fr' : 'fr-to-jp';
+            const distractors = shuffle(pool.filter((c) => c.id !== tech.id)).slice(0, 3);
+            const choices = shuffle([tech, ...distractors]).map((c) => ({
+              id: c.id,
+              name: c.name,
+              french_name: c.french_name,
+            }));
+            return {
+              id: tech.id,
+              name: tech.name,
+              french_name: tech.french_name,
+              category: tech.category || '',
+              tokens: tech.tokens,
+              roots: tech.roots,
+              promptType,
+              choices,
+            };
+          });
+
+          this.decoderIndex = 0;
+          this.decoderSelectedChoice = null;
+          this.decoderAnswers = [];
+          this.decoderStartedAt = Date.now();
+          this.decoderFinishedAt = null;
+          this.decoderShareStatus = '';
+          this.decoderStep = 'play';
+          this.glossaryMode = 'decoder';
+        },
+
+        selectDecoderChoice(choiceId) {
+          if (this.decoderSelectedChoice || !this.currentDecoderCard) return;
+          this.decoderSelectedChoice = choiceId;
+          this.decoderAnswers = [
+            ...this.decoderAnswers,
+            { id: this.currentDecoderCard.id, correct: choiceId === this.currentDecoderCard.id },
+          ];
+        },
+
+        nextDecoderCard() {
+          if (!this.decoderSelectedChoice) return;
+          if (this.decoderIndex + 1 < this.decoderDeck.length) {
+            this.decoderIndex += 1;
+            this.decoderSelectedChoice = null;
+          } else {
+            this.decoderFinishedAt = Date.now();
+            this.decoderStep = 'summary';
+          }
+        },
+
+        handleDecoderKey(e) {
+          if (!this.$refs.glossaryDialog?.open || this.glossaryMode !== 'decoder' || this.decoderStep !== 'play' || !this.currentDecoderCard) return;
+          if (!this.decoderSelectedChoice && ['1', '2', '3', '4'].includes(e.key)) {
+            const choice = this.currentDecoderCard.choices[Number(e.key) - 1];
+            if (choice) {
+              e.preventDefault();
+              this.selectDecoderChoice(choice.id);
+            }
+          } else if (this.decoderSelectedChoice && (e.key === 'Enter' || e.key === 'ArrowRight')) {
+            e.preventDefault();
+            this.nextDecoderCard();
+          }
+        },
+
+        async shareDecoderResult() {
+          const url = window.location.href.split('#')[0];
+          const text = [
+            '🥋 Décodeur de racines — Judo Club Marly',
+            `Score : ${this.decoderScore} / ${this.decoderDeck.length} (${this.decoderPct}%)`,
+            `Catégories : ${this.decoderCategoryCount}`,
+            `Temps : ${this.decoderDurationFormatted}`,
+            url,
+          ].join('\n');
+
+          const setStatus = (msg) => {
+            this.decoderShareStatus = msg;
+            if (this.decoderShareTimer) clearTimeout(this.decoderShareTimer);
+            this.decoderShareTimer = setTimeout(() => { this.decoderShareStatus = ''; }, 2500);
+          };
+
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: 'Décodeur de racines Judo', text });
+              setStatus('Partagé !');
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+
+          if (navigator.clipboard?.writeText) {
+            try {
+              await navigator.clipboard.writeText(text);
+              setStatus('Copié !');
+              return;
+            } catch {}
+          }
+
+          setStatus('Copie impossible');
         },
 
         openLightbox(tech, index = 0) {
@@ -1161,7 +1829,7 @@
           }
         },
 
-        imagedTechsForBelts(beltIds, cumulative = false) {
+        techsForBelts(beltIds, cumulative = false, requireImage = true) {
           let belts = this.currentBelts;
           if (beltIds.length > 0) {
             if (cumulative) {
@@ -1180,13 +1848,184 @@
             for (const item of belt.items) {
               if (seen.has(item.id)) continue;
               const tech = this.techniques[item.id];
-              if (tech && (tech.images || []).length > 0) {
-                seen.add(item.id);
-                list.push({ id: item.id, ...tech });
-              }
+              if (!tech) continue;
+              if (requireImage && (tech.images || []).length === 0) continue;
+              if (!requireImage && !tech.french_name) continue;
+              seen.add(item.id);
+              list.push({ id: item.id, ...tech });
             }
           }
           return list;
+        },
+
+        imagedTechsForBelts(beltIds, cumulative = false) {
+          return this.techsForBelts(beltIds, cumulative, true);
+        },
+
+        openPairs() {
+          this.pairsBelts = [...this.selectedBelts];
+          this.pairsCumulative = this.cumulative;
+          this.pairsStep = 'setup';
+          this.$refs.pairsDialog?.showModal();
+        },
+
+        closePairs() {
+          if (this.pairsLockTimer) clearTimeout(this.pairsLockTimer);
+          this.pairsStep = 'setup';
+          this.pairsCards = [];
+          this.pairsFlippedUids = [];
+          this.pairsMatchedIds = [];
+          this.pairsLocked = false;
+          this.pairsShareStatus = '';
+        },
+
+        togglePairsBelt(beltId) {
+          if (this.pairsBelts.includes(beltId)) {
+            this.pairsBelts = this.pairsBelts.filter((b) => b !== beltId);
+          } else {
+            this.pairsBelts = [...this.pairsBelts, beltId];
+          }
+        },
+
+        pairsCountForBelts(beltIds) {
+          return this.techsForBelts(beltIds, false, this.pairsMode === 'image-name').length;
+        },
+
+        get pairsAvailableTechs() {
+          return this.techsForBelts(this.pairsBelts, this.pairsCumulative, this.pairsMode === 'image-name');
+        },
+
+        get pairsScopeLabel() {
+          if (this.pairsBelts.length === 0) return 'Toutes les ceintures';
+          const names = this.currentBelts
+            .filter((b) => this.pairsBelts.includes(b.id))
+            .map((b) => b.short_name)
+            .join(', ');
+          return this.pairsCumulative ? `${names} (+ précédentes)` : names;
+        },
+
+        get pairsHeaderSubtitle() {
+          if (this.pairsStep === 'setup') return this.currentTrack?.label || 'Sélectionnez une ceinture';
+          if (this.pairsStep === 'summary') return 'Bilan de la partie';
+          return this.pairsScopeLabel;
+        },
+
+        get pairsCategoryCount() {
+          return this.pairsCategories.length;
+        },
+
+        get pairsAccuracy() {
+          return this.pairsMoves ? Math.round((100 * this.pairsTotalCount) / this.pairsMoves) : 100;
+        },
+
+        get pairsDurationFormatted() {
+          if (!this.pairsStartedAt) return '0s';
+          const end = this.pairsFinishedAt || Date.now();
+          const totalSec = Math.max(0, Math.round((end - this.pairsStartedAt) / 1000));
+          const mins = Math.floor(totalSec / 60);
+          const secs = totalSec % 60;
+          return mins === 0 ? `${secs}s` : `${mins}m ${String(secs).padStart(2, '0')}s`;
+        },
+
+        startPairs() {
+          const pool = this.pairsAvailableTechs;
+          if (pool.length < 2) return;
+          const chosen = shuffle(pool).slice(0, Math.min(this.pairsSize, pool.length));
+          const cards = [];
+          for (const tech of chosen) {
+            if (this.pairsMode === 'image-name') {
+              const img = this.pickRandomImage(tech);
+              cards.push(
+                { uid: `${tech.id}-img`, pairId: tech.id, kind: 'image', image: img, ariaLabel: tech.name },
+                { uid: `${tech.id}-jp`, pairId: tech.id, kind: 'jp', label: tech.name, ariaLabel: tech.name }
+              );
+            } else {
+              cards.push(
+                { uid: `${tech.id}-jp`, pairId: tech.id, kind: 'jp', label: tech.name, ariaLabel: tech.name },
+                { uid: `${tech.id}-fr`, pairId: tech.id, kind: 'fr', label: tech.french_name, ariaLabel: tech.french_name }
+              );
+            }
+          }
+          if (this.pairsLockTimer) clearTimeout(this.pairsLockTimer);
+          this.pairsCards = shuffle(cards);
+          this.pairsTotalCount = chosen.length;
+          this.pairsCategories = [...new Set(chosen.map((c) => c.category).filter(Boolean))];
+          this.pairsFlippedUids = [];
+          this.pairsMatchedIds = [];
+          this.pairsMoves = 0;
+          this.pairsLocked = false;
+          this.pairsStartedAt = Date.now();
+          this.pairsFinishedAt = null;
+          this.pairsShareStatus = '';
+          this.pairsStep = 'play';
+        },
+
+        flipPairsCard(card) {
+          if (this.pairsLocked || this.pairsFlippedUids.includes(card.uid) || this.pairsMatchedIds.includes(card.pairId)) return;
+          const nextFlipped = [...this.pairsFlippedUids, card.uid];
+          this.pairsFlippedUids = nextFlipped;
+          if (nextFlipped.length < 2) return;
+
+          this.pairsMoves += 1;
+          const [uidA, uidB] = nextFlipped;
+          const cardA = this.pairsCards.find((c) => c.uid === uidA);
+          const cardB = this.pairsCards.find((c) => c.uid === uidB);
+
+          if (cardA && cardB && cardA.pairId === cardB.pairId) {
+            this.pairsMatchedIds = [...this.pairsMatchedIds, cardA.pairId];
+            this.pairsFlippedUids = [];
+            if (this.pairsMatchedIds.length >= this.pairsTotalCount) {
+              this.pairsFinishedAt = Date.now();
+              this.pairsLocked = true;
+              this.pairsLockTimer = setTimeout(() => {
+                this.pairsLocked = false;
+                this.pairsStep = 'summary';
+              }, 450);
+            }
+          } else {
+            this.pairsLocked = true;
+            this.pairsLockTimer = setTimeout(() => {
+              this.pairsFlippedUids = [];
+              this.pairsLocked = false;
+            }, 850);
+          }
+        },
+
+        async sharePairsResult() {
+          const url = window.location.href.split('#')[0];
+          const text = [
+            `🥋 Paires Judo — ${this.pairsScopeLabel}`,
+            `${this.pairsTotalCount} paires en ${this.pairsMoves} essais (${this.pairsAccuracy}% de précision)`,
+            `Catégories : ${this.pairsCategoryCount}`,
+            `Temps : ${this.pairsDurationFormatted}`,
+            url,
+          ].join('\n');
+
+          const setStatus = (msg) => {
+            this.pairsShareStatus = msg;
+            if (this.pairsShareTimer) clearTimeout(this.pairsShareTimer);
+            this.pairsShareTimer = setTimeout(() => { this.pairsShareStatus = ''; }, 2500);
+          };
+
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: 'Paires Judo', text });
+              setStatus('Partagé !');
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+
+          if (navigator.clipboard?.writeText) {
+            try {
+              await navigator.clipboard.writeText(text);
+              setStatus('Copié !');
+              return;
+            } catch {}
+          }
+
+          setStatus('Copie impossible');
         },
 
         flashcardCountForBelts(beltIds) {
@@ -1197,6 +2036,15 @@
           return this.imagedTechsForBelts(this.flashcardBelts, this.flashcardCumulative);
         },
 
+        get flashcardScopeLabel() {
+          if (this.flashcardBelts.length === 0) return 'Toutes les ceintures';
+          const names = this.currentBelts
+            .filter((b) => this.flashcardBelts.includes(b.id))
+            .map((b) => b.short_name)
+            .join(', ');
+          return this.flashcardCumulative ? `${names} (+ précédentes)` : names;
+        },
+
         get flashcardHeaderSubtitle() {
           if (this.flashcardStep === 'setup') {
             return this.currentTrack?.label || 'Sélectionnez une ceinture';
@@ -1204,11 +2052,7 @@
           if (this.flashcardStep === 'summary') {
             return 'Bilan de la session';
           }
-          if (this.flashcardBelts.length === 0) return 'Toutes les ceintures';
-          return this.currentBelts
-            .filter((b) => this.flashcardBelts.includes(b.id))
-            .map((b) => b.short_name)
-            .join(', ');
+          return this.flashcardScopeLabel;
         },
 
         get currentFlashcard() {
@@ -1217,6 +2061,30 @@
 
         get flashcardScore() {
           return this.flashcardAnswers.filter((a) => a.correct).length;
+        },
+
+        get flashcardPct() {
+          return this.flashcardDeck.length
+            ? Math.round((100 * this.flashcardScore) / this.flashcardDeck.length)
+            : 0;
+        },
+
+        get flashcardCategories() {
+          return [...new Set(this.flashcardDeck.map((c) => c.category).filter(Boolean))];
+        },
+
+        get flashcardCategoryCount() {
+          return this.flashcardCategories.length;
+        },
+
+        get flashcardDurationFormatted() {
+          if (!this.flashcardStartedAt) return '0s';
+          const end = this.flashcardFinishedAt || Date.now();
+          const totalSec = Math.max(0, Math.round((end - this.flashcardStartedAt) / 1000));
+          const mins = Math.floor(totalSec / 60);
+          const secs = totalSec % 60;
+          if (mins === 0) return `${secs}s`;
+          return `${mins}m ${String(secs).padStart(2, '0')}s`;
         },
 
         get flashcardMissed() {
@@ -1298,6 +2166,9 @@
           this.flashcardIndex = 0;
           this.flashcardSelectedChoice = null;
           this.flashcardAnswers = [];
+          this.flashcardStartedAt = Date.now();
+          this.flashcardFinishedAt = null;
+          this.flashcardShareStatus = '';
           this.flashcardStep = 'play';
         },
 
@@ -1320,8 +2191,49 @@
             this.flashcardIndex += 1;
             this.flashcardSelectedChoice = null;
           } else {
+            this.flashcardFinishedAt = Date.now();
             this.flashcardStep = 'summary';
           }
+        },
+
+        async shareFlashcardResult() {
+          const url = window.location.href.split('#')[0];
+          const catLabel = `${this.flashcardCategoryCount} catégorie${this.flashcardCategoryCount > 1 ? 's' : ''}`;
+          const text = [
+            `🥋 Flashcards Judo — ${this.flashcardScopeLabel}`,
+            `Score : ${this.flashcardScore} / ${this.flashcardDeck.length} (${this.flashcardPct}%)`,
+            `Catégories : ${catLabel}`,
+            `Temps : ${this.flashcardDurationFormatted}`,
+            url,
+          ].join('\n');
+
+          const setStatus = (msg) => {
+            this.flashcardShareStatus = msg;
+            if (this.flashcardShareTimer) clearTimeout(this.flashcardShareTimer);
+            this.flashcardShareTimer = setTimeout(() => {
+              this.flashcardShareStatus = '';
+            }, 2500);
+          };
+
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: 'Flashcards Judo', text });
+              setStatus('Partagé !');
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+
+          if (navigator.clipboard?.writeText) {
+            try {
+              await navigator.clipboard.writeText(text);
+              setStatus('Copié !');
+              return;
+            } catch {}
+          }
+
+          setStatus('Copie impossible');
         },
 
         handleFlashcardKey(e) {
