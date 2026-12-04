@@ -1732,25 +1732,16 @@
           }
         },
 
-        async shareDecoderResult() {
-          const url = window.location.href.split('#')[0];
-          const text = [
-            '🥋 Décodeur de racines — Judo Club Marly',
-            `Score : ${this.decoderScore} / ${this.decoderDeck.length} (${this.decoderPct}%)`,
-            `Catégories : ${this.decoderCategoryCount}`,
-            `Temps : ${this.decoderDurationFormatted}`,
-            url,
-          ].join('\n');
-
+        async shareResult(title, text, statusKey, timerKey) {
           const setStatus = (msg) => {
-            this.decoderShareStatus = msg;
-            if (this.decoderShareTimer) clearTimeout(this.decoderShareTimer);
-            this.decoderShareTimer = setTimeout(() => { this.decoderShareStatus = ''; }, 2500);
+            this[statusKey] = msg;
+            if (this[timerKey]) clearTimeout(this[timerKey]);
+            this[timerKey] = setTimeout(() => { this[statusKey] = ''; }, 2500);
           };
 
           if (navigator.share) {
             try {
-              await navigator.share({ title: 'Décodeur de racines Judo', text });
+              await navigator.share({ title, text });
               setStatus('Partagé !');
               return;
             } catch (err) {
@@ -1766,7 +1757,38 @@
             } catch {}
           }
 
+          try {
+            const container = document.querySelector('dialog[open]') || document.body;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+            container.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            const copied = document.execCommand('copy');
+            container.removeChild(ta);
+            if (copied) {
+              setStatus('Copié !');
+              return;
+            }
+          } catch {}
+
           setStatus('Copie impossible');
+        },
+
+        async shareDecoderResult() {
+          const url = window.location.href.split('#')[0];
+          const text = [
+            '🥋 Décodeur de racines — Judo Club Marly',
+            `Score : ${this.decoderScore} / ${this.decoderDeck.length} (${this.decoderPct}%)`,
+            `Catégories : ${this.decoderCategoryCount}`,
+            `Temps : ${this.decoderDurationFormatted}`,
+            url,
+          ].join('\n');
+
+          await this.shareResult('Décodeur de racines Judo', text, 'decoderShareStatus', 'decoderShareTimer');
         },
 
         openLightbox(tech, index = 0) {
@@ -2001,31 +2023,7 @@
             url,
           ].join('\n');
 
-          const setStatus = (msg) => {
-            this.pairsShareStatus = msg;
-            if (this.pairsShareTimer) clearTimeout(this.pairsShareTimer);
-            this.pairsShareTimer = setTimeout(() => { this.pairsShareStatus = ''; }, 2500);
-          };
-
-          if (navigator.share) {
-            try {
-              await navigator.share({ title: 'Paires Judo', text });
-              setStatus('Partagé !');
-              return;
-            } catch (err) {
-              if (err && err.name === 'AbortError') return;
-            }
-          }
-
-          if (navigator.clipboard?.writeText) {
-            try {
-              await navigator.clipboard.writeText(text);
-              setStatus('Copié !');
-              return;
-            } catch {}
-          }
-
-          setStatus('Copie impossible');
+          await this.shareResult('Paires Judo', text, 'pairsShareStatus', 'pairsShareTimer');
         },
 
         flashcardCountForBelts(beltIds) {
@@ -2207,33 +2205,7 @@
             url,
           ].join('\n');
 
-          const setStatus = (msg) => {
-            this.flashcardShareStatus = msg;
-            if (this.flashcardShareTimer) clearTimeout(this.flashcardShareTimer);
-            this.flashcardShareTimer = setTimeout(() => {
-              this.flashcardShareStatus = '';
-            }, 2500);
-          };
-
-          if (navigator.share) {
-            try {
-              await navigator.share({ title: 'Flashcards Judo', text });
-              setStatus('Partagé !');
-              return;
-            } catch (err) {
-              if (err && err.name === 'AbortError') return;
-            }
-          }
-
-          if (navigator.clipboard?.writeText) {
-            try {
-              await navigator.clipboard.writeText(text);
-              setStatus('Copié !');
-              return;
-            } catch {}
-          }
-
-          setStatus('Copie impossible');
+          await this.shareResult('Flashcards Judo', text, 'flashcardShareStatus', 'flashcardShareTimer');
         },
 
         handleFlashcardKey(e) {
