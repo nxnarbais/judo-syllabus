@@ -35,7 +35,7 @@ ALIASES: dict[str, list[str]] = {
     "ude-hishigi-sankaku-gatame": ["Sankaku-gatame", "Ude-hishigi-sankaku-gatame"],
     "ude-hishigi-te-gatame": ["Te-gatame", "Ude-hishigi-te-gatame"],
     "kuchiki-daoshi": ["Kuchiki-taoshi", "Kuchiki daoshi"],
-    "te-guruma": ["Sukui-nage", "Te guruma"],
+    "te-guruma": ["Te guruma"],
     "katate-jime": ["Kata-te-jime", "Katate jime"],
 }
 
@@ -138,7 +138,14 @@ def main() -> int:
     all_titles: list[str] = []
     seen_titles: set[str] = set()
 
+    # Free-text search returns neighbouring techniques (e.g. "Ouchi gari" for yoko-gake);
+    # reject files named after another technique.
+    other_names = {tid: {norm(t["name"]) for o, t in techniques.items() if o != tid} for tid in techniques}
+
     for tid, tech in techniques.items():
+        # An existing "images" list (even empty) has been reviewed by hand; delete the key to re-discover.
+        if "images" in tech:
+            continue
         picks: list[str] = []
         terms = [tech["name"], tid, *ALIASES.get(tid, [])]
         for term in terms:
@@ -151,6 +158,9 @@ def main() -> int:
             if len(picks) >= MAX_IMAGES:
                 break
             for t in search_commons(term, limit=6):
+                fname = norm(t.removeprefix("File:").rsplit(".", 1)[0])
+                if any(n in fname for n in other_names[tid] if n not in norm(tech["name"])):
+                    continue
                 if t not in picks and "gokyo-no-waza" not in t.lower():
                     picks.append(t)
                 if len(picks) >= MAX_IMAGES:
@@ -169,8 +179,9 @@ def main() -> int:
     with_images = 0
     with_multi = 0
     for tid, tech in techniques.items():
-        imgs = [info_map[t] for t in candidates_by_tid.get(tid, []) if t in info_map]
-        tech["images"] = imgs
+        if tid in candidates_by_tid:
+            tech["images"] = [info_map[t] for t in candidates_by_tid[tid] if t in info_map]
+        imgs = tech["images"]
         if imgs:
             with_images += 1
         if len(imgs) > 1:

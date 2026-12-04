@@ -758,22 +758,10 @@
           "credit": "Michael Hultström · CC BY-SA 3.0"
         },
         {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Ouchi_gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ouchi_gari.jpg",
-          "title": "Ouchi gari",
-          "credit": "flickr user parhessiastes · CC BY-SA 2.0"
-        },
-        {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Screen_capture_of_Doug_Rogers_throwing_a_training_partner_with_hiza_guruma_in_the_National_Film_Board_documentary_Judoka_%281965%29.png/960px-Screen_capture_of_Doug_Rogers_throwing_a_training_partner_with_hiza_guruma_in_the_National_Film_Board_documentary_Judoka_%281965%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "source_url": "https://commons.wikimedia.org/wiki/File:Screen_capture_of_Doug_Rogers_throwing_a_training_partner_with_hiza_guruma_in_the_National_Film_Board_documentary_Judoka_(1965).png",
           "title": "Screen capture of Doug Rogers throwing a training partner with hiza guruma in the National Film Board documentary Judoka (1965)",
           "credit": "National Film Board of Canada · Public domain"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/O-uchi-gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:O-uchi-gari.jpg",
-          "title": "O-uchi-gari",
-          "credit": "Michael Hultström · CC BY-SA 3.0"
         }
       ],
       "destabilize": [
@@ -844,7 +832,7 @@
       "category": "Ashi-waza",
       "mechanics": [
         "Kuzushi : pousser/tirer uke sur son talon arrière.",
-        "Tsukuri : entrer le pied d'appui entre les jambes d'uke et engager le mollet derrière son talon.",
+        "Tsukuri : rapprocher le pied d'appui, glisser la jambe qui fauche entre les jambes d'uke et engager le mollet à l'intérieur de son mollet.",
         "Kake : faucher en arc de cercle au ras du tatami tout en dirigeant le buste d'uke vers l'arrière."
       ],
       "videos": {
@@ -897,7 +885,7 @@
       "french_name": "Petit fauchage intérieur",
       "category": "Ashi-waza",
       "mechanics": [
-        "Kuzushi : amener le poids d'uke sur son pied avant.",
+        "Kuzushi : amener le poids d'uke sur le talon de son pied avant (coin arrière).",
         "Tsukuri : placer le pied d'appui près du pied ciblé et armer la plante du pied contre le talon d'Achille.",
         "Kake : balayer le pied dans la direction des orteils d'uke en accompagnant avec les mains."
       ],
@@ -915,18 +903,6 @@
           "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Ko-uchi-gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
           "source_url": "https://commons.wikimedia.org/wiki/File:Ko-uchi-gari.jpg",
           "title": "Ko-uchi-gari",
-          "credit": "Michael Hultström · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Ouchi_gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ouchi_gari.jpg",
-          "title": "Ouchi gari",
-          "credit": "flickr user parhessiastes · CC BY-SA 2.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/O-uchi-gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:O-uchi-gari.jpg",
-          "title": "O-uchi-gari",
           "credit": "Michael Hultström · CC BY-SA 3.0"
         }
       ],
@@ -1023,18 +999,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:SJJFkosotogari.jpg",
           "title": "SJJFkosotogari",
           "credit": "Sv. Ju-jutsuförbundet · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Ouchi_gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ouchi_gari.jpg",
-          "title": "Ouchi gari",
-          "credit": "flickr user parhessiastes · CC BY-SA 2.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/O-uchi-gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:O-uchi-gari.jpg",
-          "title": "O-uchi-gari",
-          "credit": "Michael Hultström · CC BY-SA 3.0"
         }
       ],
       "destabilize": [
@@ -1051,7 +1015,7 @@
       "french_name": "Petit accrochage extérieur",
       "category": "Ashi-waza",
       "mechanics": [
-        "Kuzushi : fixer le poids d'uke sur sa jambe d'appui arrière.",
+        "Kuzushi : fixer le poids d'uke sur le talon de la jambe crochetée (coin arrière).",
         "Tsukuri : crocheter le mollet ou le talon d'uke de l'extérieur avec votre pied.",
         "Kake : soulever légèrement le crochet tout en poussant uke vers l'arrière."
       ],
@@ -1070,18 +1034,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Ko-soto-gake.jpg",
           "title": "Ko-soto-gake",
           "credit": "Mhultstrom · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Ouchi_gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ouchi_gari.jpg",
-          "title": "Ouchi gari",
-          "credit": "flickr user parhessiastes · CC BY-SA 2.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/O-uchi-gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:O-uchi-gari.jpg",
-          "title": "O-uchi-gari",
-          "credit": "Michael Hultström · CC BY-SA 3.0"
         }
       ],
       "destabilize": [
@@ -1218,24 +1170,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:De-ashi-barai.jpg",
           "title": "De-ashi-barai",
           "credit": "Michael Hultström · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Okuri-ashi-barai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Okuri-ashi-barai.jpg",
-          "title": "Okuri-ashi-barai",
-          "credit": "Mhultstrom · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Judo_Nage-waza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Judo_Nage-waza.jpg",
-          "title": "Judo Nage-waza",
-          "credit": "Fjölnir Ásgeirsson · CC BY-SA 2.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Okuri-ashi-barai2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Okuri-ashi-barai2.jpg",
-          "title": "Okuri-ashi-barai2",
-          "credit": "Mhultstrom · CC BY-SA 3.0"
         }
       ],
       "destabilize": [
@@ -1325,18 +1259,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Tsuri-komi-goshi.jpg",
           "title": "Tsuri-komi-goshi",
           "credit": "Mhultstrom · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Sode-tsuri-komi-goshi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Sode-tsuri-komi-goshi.jpg",
-          "title": "Sode-tsuri-komi-goshi",
-          "credit": "Mhultstrom · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Sode-tsuri-komi-goshi2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Sode-tsuri-komi-goshi2.jpg",
-          "title": "Sode-tsuri-komi-goshi2",
-          "credit": "Mhultstrom · CC BY-SA 3.0"
         }
       ],
       "destabilize": [
@@ -1354,7 +1276,7 @@
       "category": "Koshi-waza",
       "mechanics": [
         "Kuzushi : tirer uke vers l'avant-côté pour charger son pied avant.",
-        "Tsukuri : pivoter sur la jambe d'appui, coller la hanche contre la cuisse d'uke.",
+        "Tsukuri : pivoter sur la jambe d'appui, coller la hanche et le flanc contre le ventre d'uke.",
         "Kake : balayer la jambe externe d'uke vers l'arrière tout en basculant le buste."
       ],
       "videos": {
@@ -1478,12 +1400,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Morote-seoi-nage_(cropped).jpg",
           "title": "Morote-seoi-nage (cropped)",
           "credit": "Michael Hultström · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Eri-seoi-nage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Eri-seoi-nage.jpg",
-          "title": "Eri-seoi-nage",
-          "credit": "Mhultstrom · CC BY-SA 3.0"
         }
       ],
       "destabilize": [
@@ -1553,7 +1469,7 @@
       "french_name": "Petit enroulement intérieur",
       "category": "Yoko-sutemi-waza",
       "mechanics": [
-        "Kuzushi : amener uke vers l'avant-côté sur son talon.",
+        "Kuzushi : amener uke vers l'arrière-côté pour fixer son poids sur le talon du pied attaqué.",
         "Tsukuri : entrer bas comme pour ko-uchi-gari en enroulant le bras autour de la jambe ou du buste.",
         "Kake : s'enrouler sur le côté en entraînant uke vers le sol."
       ],
@@ -1653,18 +1569,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Yoko-otoshi.jpg",
           "title": "Yoko-otoshi",
           "credit": "Mhultstrom · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Ouchi_gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ouchi_gari.jpg",
-          "title": "Ouchi gari",
-          "credit": "flickr user parhessiastes · CC BY-SA 2.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/O-uchi-gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:O-uchi-gari.jpg",
-          "title": "O-uchi-gari",
-          "credit": "Michael Hultström · CC BY-SA 3.0"
         }
       ],
       "destabilize": [
@@ -1700,18 +1604,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Tani-otoshi.jpg",
           "title": "Tani-otoshi",
           "credit": "Mhultstrom · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Ouchi_gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ouchi_gari.jpg",
-          "title": "Ouchi gari",
-          "credit": "flickr user parhessiastes · CC BY-SA 2.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/O-uchi-gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:O-uchi-gari.jpg",
-          "title": "O-uchi-gari",
-          "credit": "Michael Hultström · CC BY-SA 3.0"
         },
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/2023_African_Games_Judo_85.jpg/960px-2023_African_Games_Judo_85.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1808,12 +1700,6 @@
           "credit": "Mhultstrom · CC BY-SA 3.0"
         },
         {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Hane-makikomi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Hane-makikomi.jpg",
-          "title": "Hane-makikomi",
-          "credit": "Mhultstrom · CC BY-SA 3.0"
-        },
-        {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Tournoi_judo_%C3%89cole_polytechnique.jpg/960px-Tournoi_judo_%C3%89cole_polytechnique.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "source_url": "https://commons.wikimedia.org/wiki/File:Tournoi_judo_%C3%89cole_polytechnique.jpg",
           "title": "Tournoi judo École polytechnique",
@@ -1859,12 +1745,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Ashi-Guruma.svg",
           "title": "Ashi-Guruma",
           "credit": "Jdcollins13 · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Ouchi_gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ouchi_gari.jpg",
-          "title": "Ouchi gari",
-          "credit": "flickr user parhessiastes · CC BY-SA 2.0"
         },
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Ashi-guruma_%28crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -1918,12 +1798,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Nationale_bondskampioenschappen_Judo_in_Krasnapolski_te_Amsterdam,_J_van_Ierlan,_Bestanddeelnr_915-9882.jpg",
           "title": "Nationale bondskampioenschappen Judo in Krasnapolski te Amsterdam, J van Ierlan, Bestanddeelnr 915-9882",
           "credit": "Jack de Nijs for Anefo  / Anefo · CC0"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Morote-gari.svg/960px-Morote-gari.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Morote-gari.svg",
-          "title": "Morote-gari",
-          "credit": "Jdcollins13 · CC BY-SA 3.0"
         }
       ],
       "destabilize": [
@@ -2055,12 +1929,6 @@
           "credit": "parhessiastes · CC BY-SA 2.0"
         },
         {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/O-soto-guruma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:O-soto-guruma.jpg",
-          "title": "O-soto-guruma",
-          "credit": "Mhultstrom · CC BY-SA 3.0"
-        },
-        {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/%E7%A5%9E%E9%81%93%E5%85%AD%E5%90%88%E6%B5%81%E3%81%AE%E5%86%85%E8%82%A1%E6%8E%83%E3%80%81%E8%82%A1%E6%8E%83.png/960px-%E7%A5%9E%E9%81%93%E5%85%AD%E5%90%88%E6%B5%81%E3%81%AE%E5%86%85%E8%82%A1%E6%8E%83%E3%80%81%E8%82%A1%E6%8E%83.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "source_url": "https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E9%81%93%E5%85%AD%E5%90%88%E6%B5%81%E3%81%AE%E5%86%85%E8%82%A1%E6%8E%83%E3%80%81%E8%82%A1%E6%8E%83.png",
           "title": "神道六合流の内股掃、股掃",
@@ -2083,7 +1951,7 @@
       "mechanics": [
         "Kuzushi : esquiver l'attaque d'uke en se décalant sur son côté.",
         "Tsukuri : passer un bras entre les jambes d'uke pour saisir sa cuisse de l'intérieur et l'autre à la ceinture.",
-        "Kake : soulever en rotation et projeter uke par-dessus son épaule."
+        "Kake : soulever uke et le faire tourner en roue devant soi pour le renverser sur le dos."
       ],
       "videos": {
         "baseline": {
@@ -2094,14 +1962,7 @@
         },
         "mistakes_and_counters": []
       },
-      "images": [
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Sukui-nage.svg/960px-Sukui-nage.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Sukui-nage.svg",
-          "title": "Sukui-nage",
-          "credit": "Jdcollins13 · CC BY-SA 3.0"
-        }
-      ],
+      "images": [],
       "destabilize": [
         "Esquiver latéralement une attaque de hanche ou d'épaule d'uke en baissant son centre de gravité.",
         "Fixer le haut du corps d'uke avec la main au revers tout en passant l'autre bras entre ses jambes."
@@ -2152,7 +2013,7 @@
       "category": "Te-waza",
       "mechanics": [
         "Kuzushi : tirer uke pour l'obliger à avancer une jambe.",
-        "Tsukuri : saisir l'intérieur du genou ou du talon avancé tout en contrôlant le revers.",
+        "Tsukuri : saisir l'arrière du genou de la jambe avancée tout en contrôlant le revers.",
         "Kake : soulever la jambe saisie et pousser uke vers l'arrière."
       ],
       "videos": {
@@ -2286,18 +2147,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Uki_waza_Judo_throw.jpg",
           "title": "Uki waza Judo throw",
           "credit": "Francesco Ianett · CC BY-SA 2.0"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Nage_no_kata_-_Uki_goshi_2a.svg/960px-Nage_no_kata_-_Uki_goshi_2a.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Nage_no_kata_-_Uki_goshi_2a.svg",
-          "title": "Nage no kata - Uki goshi 2a",
-          "credit": "Judcosta · CC BY-SA 4.0"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Nage_no_kata_-_Uki_goshi_1a.svg/960px-Nage_no_kata_-_Uki_goshi_1a.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Nage_no_kata_-_Uki_goshi_1a.svg",
-          "title": "Nage no kata - Uki goshi 1a",
-          "credit": "Judcosta · CC BY-SA 4.0"
         }
       ],
       "destabilize": [
@@ -2333,12 +2182,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Sumi-gaeshi.svg",
           "title": "Sumi-gaeshi",
           "credit": "Jdcollins13 · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Sumi-gaeshi2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Sumi-gaeshi2.jpg",
-          "title": "Sumi-gaeshi2",
-          "credit": "Mhultstrom · CC BY-SA 3.0"
         },
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/USMC-110122-M-9595T-591.jpg/960px-USMC-110122-M-9595T-591.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2380,7 +2223,14 @@
         },
         "mistakes_and_counters": []
       },
-      "images": [],
+      "images": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Sumi-gaeshi2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Sumi-gaeshi2.jpg",
+          "title": "Sumi-gaeshi2",
+          "credit": "Mhultstrom · CC BY-SA 3.0"
+        }
+      ],
       "destabilize": [
         "Saisir par-dessus l'épaule ou le dos (ceinture/dorsale) pour casser la posture d'uke vers l'avant-bas.",
         "Forcer uke à résister en se penchant vers l'avant avant de glisser sous lui."
@@ -2522,22 +2372,10 @@
           "credit": "Mhultstrom · CC BY-SA 3.0"
         },
         {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Ouchi_gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ouchi_gari.jpg",
-          "title": "Ouchi gari",
-          "credit": "flickr user parhessiastes · CC BY-SA 2.0"
-        },
-        {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Yokoguruma_ohs01.jpg/960px-Yokoguruma_ohs01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "source_url": "https://commons.wikimedia.org/wiki/File:Yokoguruma_ohs01.jpg",
           "title": "Yokoguruma ohs01",
           "credit": "PetrohsW · CC BY-SA 4.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/O-uchi-gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:O-uchi-gari.jpg",
-          "title": "O-uchi-gari",
-          "credit": "Michael Hultström · CC BY-SA 3.0"
         }
       ],
       "destabilize": [
@@ -2628,18 +2466,6 @@
           "credit": "Mhultstrom · CC BY-SA 3.0"
         },
         {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Tsuri-komi-goshi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Tsuri-komi-goshi.jpg",
-          "title": "Tsuri-komi-goshi",
-          "credit": "Mhultstrom · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Sode-tsuri-komi-goshi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Sode-tsuri-komi-goshi.jpg",
-          "title": "Sode-tsuri-komi-goshi",
-          "credit": "Mhultstrom · CC BY-SA 3.0"
-        },
-        {
           "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/EVD-judo-057.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
           "source_url": "https://commons.wikimedia.org/wiki/File:EVD-judo-057.jpg",
           "title": "EVD-judo-057",
@@ -2660,8 +2486,8 @@
       "french_name": "Balayage du pied en pêchant",
       "category": "Ashi-waza",
       "mechanics": [
-        "Kuzushi : soulever et tirer uke vers l'avant alors qu'il recule le pied.",
-        "Tsukuri : reculer pour créer l'espace et balayer la cheville du pied qui recule.",
+        "Kuzushi : soulever et tirer uke vers l'avant-côté au moment où il avance le pied.",
+        "Tsukuri : reculer pour créer l'espace et placer la plante du pied contre l'avant de la cheville du pied qui avance.",
         "Kake : accompagner la rotation des mains pour faire chuter uke en arc."
       ],
       "videos": {
@@ -2722,12 +2548,6 @@
           "credit": "Francesco Ianett · CC BY-SA 2.0"
         },
         {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Ouchi_gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ouchi_gari.jpg",
-          "title": "Ouchi gari",
-          "credit": "flickr user parhessiastes · CC BY-SA 2.0"
-        },
-        {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Nage_no_kata_-_Uki_otoshi_2a.svg/960px-Nage_no_kata_-_Uki_otoshi_2a.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "source_url": "https://commons.wikimedia.org/wiki/File:Nage_no_kata_-_Uki_otoshi_2a.svg",
           "title": "Nage no kata - Uki otoshi 2a",
@@ -2767,18 +2587,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:O-soto-guruma.jpg",
           "title": "O-soto-guruma",
           "credit": "Mhultstrom · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Ouchi_gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ouchi_gari.jpg",
-          "title": "Ouchi gari",
-          "credit": "flickr user parhessiastes · CC BY-SA 2.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/O-uchi-gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:O-uchi-gari.jpg",
-          "title": "O-uchi-gari",
-          "credit": "Michael Hultström · CC BY-SA 3.0"
         }
       ],
       "destabilize": [
@@ -2875,7 +2683,7 @@
       ],
       "common_mistakes": [
         "Essayer de projeter en force des bras sans avoir créé le vide sous le pied d'uke.",
-        "Tirer vers l'arrière droit au lieu du coin diagonal."
+        "Pousser tout droit vers l'arrière au lieu de diriger uke vers son coin arrière diagonal."
       ]
     },
     "yoko-gake": {
@@ -2904,18 +2712,6 @@
           "credit": "Mhultstrom · CC BY-SA 3.0"
         },
         {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Ouchi_gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ouchi_gari.jpg",
-          "title": "Ouchi gari",
-          "credit": "flickr user parhessiastes · CC BY-SA 2.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/O-uchi-gari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:O-uchi-gari.jpg",
-          "title": "O-uchi-gari",
-          "credit": "Michael Hultström · CC BY-SA 3.0"
-        },
-        {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Yokogake.jpg/960px-Yokogake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "source_url": "https://commons.wikimedia.org/wiki/File:Yokogake.jpg",
           "title": "Yokogake",
@@ -2936,7 +2732,7 @@
       "french_name": "Contrôle fondamental en écharpe",
       "category": "Osaekomi-waza",
       "mechanics": [
-        "Placement : contrôler le bras d'uke sous son aisselle et entourer sa nuque.",
+        "Placement : contrôler le bras d'uke sous votre aisselle et entourer sa nuque.",
         "Appuis : jambes écartées en ciseaux, hanches basses près du buste d'uke.",
         "Pression : tête baissée vers uke et poitrine collée pour empêcher le pont ou la sortie."
       ],
@@ -3031,23 +2827,11 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Judocas_practicando_t%C3%A9cnicas_de_control_por_el_hombro_(Kata-Gatame)_durante_un_entrenamiento_de_judo_,La_Paz_-Bolivia.jpg",
           "title": "Judocas practicando técnicas de control por el hombro (Kata-Gatame) durante un entrenamiento de judo ,La Paz -Bolivia",
           "credit": "Norkiña · CC BY-SA 4.0"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/2024_EIJC_Kata_-_Katame_no_Kata_udehishigiudegatame.jpg/960px-2024_EIJC_Kata_-_Katame_no_Kata_udehishigiudegatame.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:2024_EIJC_Kata_-_Katame_no_Kata_udehishigiudegatame.jpg",
-          "title": "2024 EIJC Kata - Katame no Kata udehishigiudegatame",
-          "credit": "Edmonton International Judo Championship · Public domain"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Kata_juji_gatame.svg/960px-Kata_juji_gatame.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Kata_juji_gatame.svg",
-          "title": "Kata juji gatame",
-          "credit": "Judcosta · CC BY-SA 3.0"
         }
       ],
       "destabilize": [
         "Forcer le bras d'uke en travers de son propre cou/visage en poussant avec la tête contre son épaule.",
-        "Applatir uke sur le dos en avançant la poitrine sur son épaule piégée."
+        "Aplatir uke sur le dos en avançant la poitrine sur son épaule piégée."
       ],
       "common_mistakes": [
         "Laisser uke tourner sur le côté vers vous pour soulager la pression.",
@@ -3084,12 +2868,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Kami_shiho_gatame.svg",
           "title": "Kami shiho gatame",
           "credit": "Judcosta · CC BY-SA 4.0"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Kuzure_kami_shiho_gatame.svg/960px-Kuzure_kami_shiho_gatame.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Kuzure_kami_shiho_gatame.svg",
-          "title": "Kuzure kami shiho gatame",
-          "credit": "Judcosta · CC BY-SA 3.0"
         },
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Fig4-1-north-south_position.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -3293,7 +3071,7 @@
         }
       ],
       "destabilize": [
-        "Isoler le bras d'uke au sol en fixant son poignet au tapis avec vos deux mains en prise sans pouce.",
+        "Isoler le bras d'uke au sol en fixant son poignet au tapis d'une main en prise sans pouce, avant de passer l'autre bras sous son coude.",
         "Si uke tend le bras pour résister, basculer vers ude-hishigi-juji-gatame."
       ],
       "common_mistakes": [
@@ -3360,7 +3138,7 @@
       "french_name": "Clé de bras sous l'aisselle",
       "category": "Kansetsu-waza",
       "mechanics": [
-        "Contrôle : bloquer le bras tendu d'uke sous son aisselle, petit doigt vers le haut.",
+        "Contrôle : bloquer le bras tendu d'uke sous votre aisselle, petit doigt vers le haut.",
         "Verrouillage : serrer le coude contre le flanc et contrôler l'avant-bras à deux mains.",
         "Finalisation : exercer une pression contrôlée sur l'articulation du coude vers le bas."
       ],
@@ -3385,12 +3163,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Kime_no_kata_-_Tachiai_-_Ryote_dori_3a.svg",
           "title": "Kime no kata - Tachiai - Ryote dori 3a",
           "credit": "Judcosta · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Ciampa_armbar.jpg/960px-Ciampa_armbar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ciampa_armbar.jpg",
-          "title": "Ciampa armbar",
-          "credit": "shstrng · CC BY 2.0"
         }
       ],
       "destabilize": [
@@ -3426,24 +3198,6 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:EVD-judo-089.jpg",
           "title": "EVD-judo-089",
           "credit": "User:Evdcoldeportes · CC BY-SA 2.5 co"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Nomura-Dojo-10th--Judo--2024-09-07_296.jpg/960px-Nomura-Dojo-10th--Judo--2024-09-07_296.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Nomura-Dojo-10th--Judo--2024-09-07_296.jpg",
-          "title": "Nomura-Dojo-10th--Judo--2024-09-07 296",
-          "credit": "RuinDig/Yuki Uchida · CC BY 4.0"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Nomura-Dojo-10th--Judo--2024-09-07_298.jpg/960px-Nomura-Dojo-10th--Judo--2024-09-07_298.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Nomura-Dojo-10th--Judo--2024-09-07_298.jpg",
-          "title": "Nomura-Dojo-10th--Judo--2024-09-07 298",
-          "credit": "RuinDig/Yuki Uchida · CC BY 4.0"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Nomura-Dojo-10th--Judo--2024-09-07_297.jpg/960px-Nomura-Dojo-10th--Judo--2024-09-07_297.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Nomura-Dojo-10th--Judo--2024-09-07_297.jpg",
-          "title": "Nomura-Dojo-10th--Judo--2024-09-07 297",
-          "credit": "RuinDig/Yuki Uchida · CC BY 4.0"
         }
       ],
       "destabilize": [
@@ -3599,14 +3353,7 @@
         },
         "mistakes_and_counters": []
       },
-      "images": [
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Defense.gov_News_Photo_110510-N-RC734-189_-_Petty_Officer_2nd_Class_Jaqueline_Rodriguez_subdues_a_simulated_suspect_after_being_sprayed_with_oleoresin_capsicum_spray_also_known_as_pepper.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Defense.gov_News_Photo_110510-N-RC734-189_-_Petty_Officer_2nd_Class_Jaqueline_Rodriguez_subdues_a_simulated_suspect_after_being_sprayed_with_oleoresin_capsicum_spray_also_known_as_pepper.jpg",
-          "title": "Defense.gov News Photo 110510-N-RC734-189 - Petty Officer 2nd Class Jaqueline Rodriguez subdues a simulated suspect after being sprayed with oleoresin capsicum spray also known as pepper",
-          "credit": "Petty Officer 2nd Class Joseph M. Buliavac, U.S. Navy · Public domain"
-        }
-      ],
+      "images": [],
       "destabilize": [
         "Isoler le bras d'uke en passant votre main libre sous son coude et en bloquant son poignet contre votre épaule.",
         "Fixer son buste au sol avec vos genoux ou votre poids."
@@ -3863,32 +3610,7 @@
         },
         "mistakes_and_counters": []
       },
-      "images": [
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Kata_juji_jime.svg/960px-Kata_juji_jime.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Kata_juji_jime.svg",
-          "title": "Kata juji jime",
-          "credit": "Judcosta · CC BY-SA 4.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Ushiro_juji_jime_2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ushiro_juji_jime_2.png",
-          "title": "Ushiro juji jime 2",
-          "credit": "LawBasics · CC BY-SA 4.0"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Kata_juji_gatame.svg/960px-Kata_juji_gatame.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Kata_juji_gatame.svg",
-          "title": "Kata juji gatame",
-          "credit": "Judcosta · CC BY-SA 3.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Ushiro_juji_jime.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ushiro_juji_jime.png",
-          "title": "Ushiro juji jime",
-          "credit": "LawBasics · CC BY-SA 4.0"
-        }
-      ],
+      "images": [],
       "destabilize": [
         "Ouvrir un revers profondément pendant qu'uke défend une position de contrôle latéral ou en tortue.",
         "Passer l'autre main derrière sa nuque ou pousser sa tête vers le revers pour fermer l'espace."
@@ -3946,18 +3668,6 @@
       },
       "images": [
         {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Ushiro_juji_jime_2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ushiro_juji_jime_2.png",
-          "title": "Ushiro juji jime 2",
-          "credit": "LawBasics · CC BY-SA 4.0"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Ushiro_juji_jime.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:Ushiro_juji_jime.png",
-          "title": "Ushiro juji jime",
-          "credit": "LawBasics · CC BY-SA 4.0"
-        },
-        {
           "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Image899-Sleeve_choke.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
           "source_url": "https://commons.wikimedia.org/wiki/File:Image899-Sleeve_choke.jpg",
           "title": "Image899-Sleeve choke",
@@ -3997,14 +3707,7 @@
         },
         "mistakes_and_counters": []
       },
-      "images": [
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/ArmyMilCombativesChokehold.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          "source_url": "https://commons.wikimedia.org/wiki/File:ArmyMilCombativesChokehold.jpg",
-          "title": "ArmyMilCombativesChokehold",
-          "credit": "US Army serviceman · Public domain"
-        }
-      ],
+      "images": [],
       "destabilize": [
         "Saisir les deux revers profondément (pouces vers le bas/l'intérieur) quand uke est en garde fermée ou dos au sol.",
         "Avancer le poids du corps et pousser les poignets vers le tapis de chaque côté du cou."
