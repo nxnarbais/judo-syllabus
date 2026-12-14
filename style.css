@@ -1918,6 +1918,37 @@ dialog::backdrop {
 
 .fc-mode-seg {
   align-self: flex-start;
+  flex-wrap: wrap;
+}
+
+.fc-format-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.fc-self,
+.fc-self-answer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.fc-self-answer {
+  width: 100%;
+  text-align: center;
+}
+
+.fc-self-answer > span {
+  color: var(--text-muted);
+}
+
+.fc-self-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
 }
 
 .fc-setup-footer {

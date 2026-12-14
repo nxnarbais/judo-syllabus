@@ -19,6 +19,8 @@ Application statique sans connexion ni étape de build pour réviser les techniq
 - **Liens directs** : l'URL reflète le programme ou la ceinture choisie (`#sjv`, `#ceinture-verte`…).
 - **Hors ligne** : après une première visite, l'application fonctionne sans réseau (les miniatures YouTube exceptées).
 
+- **Flashcards** : questions image → nom, nom → image ou mixtes, avec 2, 4 ou 6 choix, ou auto-évaluation (révéler la réponse puis « Je savais » / « À revoir »). Le bilan permet de rejouer les erreurs. Raccourcis : 1–6 pour les choix ; en auto-évaluation, Entrée/Espace révèle la réponse, puis 1 = À revoir et 2 = Je savais.
+
 ## Lancer en local
 
 Les navigateurs bloquent `fetch('syllabus.json')` sur `file://`. Lancez un petit serveur HTTP local :

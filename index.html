@@ -989,6 +989,19 @@
             </div>
           </div>
 
+          <div class="fc-section">
+            <span class="filter-label" id="fc-format-lbl">3. Format des réponses</span>
+            <div class="segmented fc-mode-seg" role="group" aria-labelledby="fc-format-lbl">
+              <template x-for="format in flashcardFormatOptions" :key="format.value">
+                <button type="button" class="seg-btn"
+                  :class="{ active: flashcardFormat === format.value }"
+                  :aria-pressed="flashcardFormat === format.value"
+                  @click="flashcardFormat = format.value" x-text="format.label"></button>
+              </template>
+            </div>
+            <p class="fc-format-hint" x-show="flashcardFormat === 'self'">Répondez de tête, révélez la réponse, puis indiquez si vous la connaissiez.</p>
+          </div>
+
           <div class="fc-setup-footer">
             <button
               type="button"
@@ -1029,7 +1042,7 @@
                   <img
                     class="fc-prompt-img"
                     :src="currentFlashcard.promptImages[currentFlashcard.promptImageIndex]?.url"
-                    :alt="flashcardSelectedChoice ? `${currentFlashcard.name} — ${currentFlashcard.promptImages[currentFlashcard.promptImageIndex]?.title}` : 'Illustration de technique à identifier'"
+                    :alt="(flashcardSelectedChoice || flashcardRevealed) ? `${currentFlashcard.name} — ${currentFlashcard.promptImages[currentFlashcard.promptImageIndex]?.title}` : 'Illustration de technique à identifier'"
                   />
 
                   <button
@@ -1072,12 +1085,12 @@
               <div class="fc-prompt-name-wrap">
                 <span class="fc-prompt-kicker" x-text="currentFlashcard.category || 'Technique'"></span>
                 <h3 class="fc-prompt-name" x-text="currentFlashcard.name"></h3>
-                <p class="fc-prompt-hint">Trouvez l’illustration correspondante</p>
+                <p class="fc-prompt-hint" x-text="flashcardFormat === 'self' ? 'Visualisez ou démontrez la technique de tête' : 'Trouvez l’illustration correspondante'"></p>
               </div>
             </template>
           </div>
 
-          <template x-if="currentFlashcard.promptType === 'image-to-name'">
+          <template x-if="flashcardFormat !== 'self' && currentFlashcard.promptType === 'image-to-name'">
             <div class="fc-choices-text" role="group" aria-label="Choix de réponse">
               <template x-for="(choice, cIdx) in currentFlashcard.choices" :key="choice.id">
                 <button
@@ -1103,7 +1116,7 @@
             </div>
           </template>
 
-          <template x-if="currentFlashcard.promptType === 'name-to-image'">
+          <template x-if="flashcardFormat !== 'self' && currentFlashcard.promptType === 'name-to-image'">
             <div class="fc-choices-images" role="group" aria-label="Choix de réponse">
               <template x-for="(choice, cIdx) in currentFlashcard.choices" :key="choice.id">
                 <div
@@ -1156,9 +1169,35 @@
             </div>
           </template>
 
+          <template x-if="flashcardFormat === 'self'">
+            <div class="fc-self">
+              <button type="button" class="fc-primary-btn" x-show="!flashcardRevealed" @click="revealFlashcard()">Voir la réponse</button>
+              <template x-if="flashcardRevealed">
+                <div class="fc-self-answer" aria-live="polite">
+                  <strong x-text="currentFlashcard.name"></strong>
+                  <span x-show="currentFlashcard.french_name" x-text="currentFlashcard.french_name"></span>
+                  <template x-if="currentFlashcard.promptType === 'name-to-image'">
+                    <div class="fc-prompt-img-wrap">
+                      <img class="fc-prompt-img" :src="currentFlashcard.promptImages[currentFlashcard.promptImageIndex]?.url" :alt="currentFlashcard.name" />
+                      <div class="img-switch-bar" x-show="currentFlashcard.promptImages.length > 1">
+                        <button type="button" class="img-switch-btn" @click="stepFlashcardPromptImage(-1)" aria-label="Image précédente">←</button>
+                        <span class="img-switch-count" x-text="`${currentFlashcard.promptImageIndex + 1} / ${currentFlashcard.promptImages.length}`"></span>
+                        <button type="button" class="img-switch-btn" @click="stepFlashcardPromptImage(1)" aria-label="Image suivante">→</button>
+                      </div>
+                    </div>
+                  </template>
+                  <div class="fc-self-actions" x-show="!flashcardSelectedChoice" role="group" aria-label="Évaluer votre réponse">
+                    <button type="button" class="btn-secondary" @click="gradeFlashcard(false)">À revoir</button>
+                    <button type="button" class="fc-primary-btn" @click="gradeFlashcard(true)">Je savais</button>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </template>
+
           <div class="fc-feedback" x-show="flashcardSelectedChoice" x-transition.opacity>
             <div class="fc-feedback-info" :class="flashcardSelectedChoice === currentFlashcard.id ? 'ok' : 'ko'">
-              <strong x-text="flashcardSelectedChoice === currentFlashcard.id ? 'Bonne réponse !' : `Réponse : ${currentFlashcard.name}`"></strong>
+              <strong x-text="flashcardFormat === 'self' ? (flashcardSelectedChoice === currentFlashcard.id ? 'Je savais' : 'À revoir') : (flashcardSelectedChoice === currentFlashcard.id ? 'Bonne réponse !' : `Réponse : ${currentFlashcard.name}`)"></strong>
               <span x-show="currentFlashcard.french_name" x-text="currentFlashcard.french_name"></span>
             </div>
             <button type="button" class="fc-primary-btn" @click="nextFlashcard()">
@@ -1648,6 +1687,8 @@
         flashcardBelts: [],
         flashcardCumulative: false,
         flashcardMode: 'mixed',
+        flashcardFormat: '4',
+        flashcardRevealed: false,
         flashcardDeck: [],
         flashcardIndex: 0,
         flashcardSelectedChoice: null,
@@ -1660,6 +1701,13 @@
         toastMessage: '',
         toastKind: 'mastered',
         toastTimer: null,
+
+        flashcardFormatOptions: [
+          { value: '2', label: '2 choix' },
+          { value: '4', label: '4 choix' },
+          { value: '6', label: '6 choix' },
+          { value: 'self', label: 'Auto-évaluation' },
+        ],
 
         flashcardModeOptions: [
           { value: 'mixed', label: 'Mixte' },
@@ -2210,6 +2258,7 @@
           this.flashcardStep = 'setup';
           this.flashcardDeck = [];
           this.flashcardSelectedChoice = null;
+          this.flashcardRevealed = false;
           this.flashcardAnswers = [];
         },
 
@@ -2519,7 +2568,8 @@
             : pool;
           if (targets.length === 0) return;
 
-          // Fallback distractor pools so every card always has 4 choices.
+          // Broaden the distractor pool when the selected belts have too few techniques.
+          const distractorCount = this.flashcardFormat === 'self' ? 0 : Number(this.flashcardFormat) - 1;
           const trackImaged = this.imagedTechsForBelts([], false);
           const allImaged = Object.entries(this.techniques)
             .filter(([, t]) => (t.images || []).length > 0)
@@ -2537,16 +2587,16 @@
             const distractors = [];
             for (const candidatePool of [pool, trackImaged, allImaged]) {
               for (const cand of shuffle(candidatePool)) {
-                if (distractors.length >= 3) break;
+                if (distractors.length >= distractorCount) break;
                 if (!used.has(cand.id)) {
                   used.add(cand.id);
                   distractors.push(cand);
                 }
               }
-              if (distractors.length >= 3) break;
+              if (distractors.length >= distractorCount) break;
             }
 
-            const choices = shuffle([tech, ...distractors]).map((c) => {
+            const choices = shuffle(this.flashcardFormat === 'self' ? [] : [tech, ...distractors]).map((c) => {
               const cImages = c.images || [];
               return {
                 id: c.id,
@@ -2572,11 +2622,22 @@
 
           this.flashcardIndex = 0;
           this.flashcardSelectedChoice = null;
+          this.flashcardRevealed = false;
           this.flashcardAnswers = [];
           this.flashcardStartedAt = Date.now();
           this.flashcardFinishedAt = null;
           this.flashcardShareStatus = '';
           this.flashcardStep = 'play';
+        },
+
+        revealFlashcard() {
+          if (this.flashcardFormat !== 'self' || !this.currentFlashcard || this.flashcardSelectedChoice) return;
+          this.flashcardRevealed = true;
+        },
+
+        gradeFlashcard(known) {
+          if (this.flashcardFormat !== 'self' || !this.flashcardRevealed || !this.currentFlashcard) return;
+          this.selectFlashcardChoice(known ? this.currentFlashcard.id : '__self_review__');
         },
 
         selectFlashcardChoice(choiceId) {
@@ -2597,6 +2658,7 @@
           if (this.flashcardIndex + 1 < this.flashcardDeck.length) {
             this.flashcardIndex += 1;
             this.flashcardSelectedChoice = null;
+            this.flashcardRevealed = false;
           } else {
             this.flashcardFinishedAt = Date.now();
             this.flashcardStep = 'summary';
@@ -2619,7 +2681,19 @@
 
         handleFlashcardKey(e) {
           if (!this.$refs.flashcardsDialog?.open || this.flashcardStep !== 'play' || !this.currentFlashcard) return;
-          if (!this.flashcardSelectedChoice && ['1', '2', '3', '4'].includes(e.key)) {
+          if (this.flashcardFormat === 'self' && !this.flashcardSelectedChoice) {
+            if (!this.flashcardRevealed && (e.key === 'Enter' || e.key === ' ') && e.target?.tagName !== 'BUTTON') {
+              e.preventDefault();
+              this.revealFlashcard();
+              return;
+            }
+            if (this.flashcardRevealed && ['1', '2'].includes(e.key)) {
+              e.preventDefault();
+              this.gradeFlashcard(e.key === '2');
+              return;
+            }
+          }
+          if (this.flashcardFormat !== 'self' && !this.flashcardSelectedChoice && /^[1-6]$/.test(e.key)) {
             const idx = Number(e.key) - 1;
             const choice = this.currentFlashcard.choices[idx];
             if (choice) {
